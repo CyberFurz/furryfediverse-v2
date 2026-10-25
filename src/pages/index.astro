@@ -1,187 +1,189 @@
 ---
 export const prerender = false;
 import Layout from "../layouts/Layout.astro";
+
+const steps = [
+    {
+        n: "1",
+        title: "Pick your server",
+        body: "Servers (sometimes called \u201cinstances\u201d) are a lot like Discord communities: each has its own people, vibe, and rules. The difference is they\u2019re all connected, so you can follow and talk to anyone, wherever they call home. Signing up is free and quick.",
+        href: "/instances",
+        action: "Browse servers",
+    },
+    {
+        n: "2",
+        title: "Follow artists & friends",
+        body: "Fill your feed from day one. Browse the profile directory and starter packs to find furries and communities worth following.",
+        href: "/packs",
+        action: "Browse starter packs",
+    },
+    {
+        n: "3",
+        title: "Join in",
+        body: "Post your art, chat with folks, and make the place yours. There\u2019s plenty more to explore once you\u2019re settled.",
+        href: "/users",
+        action: "Meet someone",
+    },
+];
+
+const differences = [
+    {
+        label: "Community-run",
+        emoji: "/emojis/neofox/neofox_floof_happy.png",
+        body: "Every server sets its own rules and keeps its own culture. There\u2019s no corporation in the middle.",
+    },
+    {
+        label: "Yours to keep",
+        emoji: "/emojis/drgn/drgn_comfy_happy.png",
+        body: "Your posts and art live on your server. Export or move them whenever you like.",
+    },
+    {
+        label: "One network",
+        emoji: "/emojis/gphn/gphn_think.png",
+        body: "Furry Mastodon, art sites, and more \u2014 all connected, so you can follow anyone, anywhere.",
+    },
+];
 ---
 
 <Layout title="Furry Fediverse">
-	<!-- Hero Section -->
-	<main class="p-2 md:p-5 lg:px-60 2xl:px-80">
-		<!-- New Feature Banner -->
-		<a
-			href="/packs"
-			class="group flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-4 px-4 py-3 rounded-xl border border-[#31dcb2]/40 bg-[#31dcb2]/10 hover:bg-[#31dcb2]/20 transition-colors no-underline text-center"
-		>
-			<span class="text-xs font-bold uppercase tracking-wide bg-[#31dcb2] text-[#12384b] px-2 py-1 rounded">
-				New
-			</span>
-			<span class="text-white/90">
-				Timeline feels empty? Fill it fast with <strong class="text-[#31dcb2]">Starter Packs</strong>.
-			</span>
-			<span class="text-[#31dcb2] font-semibold group-hover:translate-x-1 transition-transform">
-				Browse packs &rarr;
-			</span>
-		</a>
+    <main class="p-2 md:p-5 lg:px-60 2xl:px-80">
+        <!-- Readability field: only behind the content column, subtle 4px
+             blur + dark tint, so the art stays sharp in the side gutters. -->
+        <div class="bg-[#071c2e]/50 backdrop-blur-[4px] px-4 md:px-8">
+        <!-- Masthead: copy left, the one action right -->
+        <section class="py-10 md:py-16 border-b border-white/10">
+            <div
+                class="flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+            >
+                <div
+                    class="max-w-3xl"
+                >
+                    <div>
+                        <h1 class="text-4xl md:text-6xl font-bold text-white">
+                            Welcome to the <span class="text-[#31dcb2]"
+                                >Furry Fediverse</span
+                            >
+                        </h1>
+                        <p class="text-lg md:text-xl text-white/80 mt-4">
+                            A cozy, community-run corner of the social web, made
+                            by and for furries. Pick a server, follow artists
+                            and friends, and share your own stuff. Nothing to
+                            install, no company in charge.
+                        </p>
+                    </div>
+                </div>
+                <a
+                    href="/instances"
+                    class="shrink-0 inline-block bg-[#31dcb2] text-[#0A2B49] font-semibold px-7 py-3.5 hover:bg-white transition-colors no-underline"
+                >
+                    Pick your server &rarr;
+                </a>
+            </div>
+        </section>
 
-		<div class="text-center py-10">
-			<div class="flex justify-center mb-4">
-				<img
-					src="/images/FullColor.webp"
-					alt="Furry Fediverse Logo"
-					class="w-full"
-				/>
-			</div>
-			<h1 class="text-5xl md:text-6xl font-bold mb-6 text-white">
-				Welcome to the <span class="text-[#31dcb2]"
-					>Furry Fediverse</span
-				>
-			</h1>
-			<p class="text-xl text-white/80 max-w-2xl mx-auto mb-10">
-				Own your furry space online: community-run servers by real
-				furries, federating via ActivityPub. No corporate overlords,
-				just furries operating and maintaining their own personal &amp;
-				community servers.
-			</p>
-			<div class="flex flex-col sm:flex-row gap-4 justify-center">
-				<a
-					href="/instances"
-					class="bg-[#31dcb2] text-[#12384b] font-semibold px-8 py-3 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline"
-				>
-					Join the Fediverse
-				</a>
-			</div>
-		</div>
+        <!-- Getting started: flat columns split by a rule, not cards -->
+        <section class="py-12 md:py-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">
+                Getting started takes about two minutes
+            </h2>
+            <div
+                class="grid grid-cols-1 md:grid-cols-3 md:divide-x md:divide-white/10"
+            >
+                {
+                    steps.map((s) => (
+                        <div class="flex flex-col py-6 md:py-0 md:px-8 first:md:pl-0 last:md:pr-0">
+                            <span class="text-[#31dcb2] font-bold text-sm tabular-nums">
+                                {s.n}
+                            </span>
+                            <h3 class="text-xl font-bold text-white mt-1 mb-2">
+                                {s.title}
+                            </h3>
+                            <p class="text-white/80 mb-6">{s.body}</p>
+                            <a
+                                href={s.href}
+                                class="mt-auto self-start text-[#31dcb2] font-semibold no-underline hover:underline"
+                            >
+                                {s.action} &rarr;
+                            </a>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
 
-		<!-- Features Section -->
-		<div class="py-16">
-			<h2 class="text-3xl font-bold text-center text-white mb-12">
-				Why the Furry Fediverse?
-			</h2>
-			<div
-				class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"
-			>
-				<div class="bg-white/5 rounded-xl p-6 border border-white/10">
-					<div class="flex items-start gap-4">
-						<div class="shrink-0">
-							<svg
-								class="w-8 h-8 text-[#31dcb2]"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
-								></path>
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-xl font-bold text-white mb-2">
-								Self-Hostable
-							</h3>
-							<p class="text-white/70">
-								Run your own instance with complete control over
-								your community, rules, and content. No
-								dependencies on third-party platforms.
-							</p>
-						</div>
-					</div>
-				</div>
+        <!-- What makes it different: flat rows with their pack emoji -->
+        <section class="py-12 md:py-16 border-t border-white/10">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">
+                What makes it different
+            </h2>
+            <dl class="divide-y divide-white/10">
+                {
+                    differences.map((d) => (
+                        <div class="py-5 md:grid md:grid-cols-[16rem_1fr] md:gap-8">
+                            <dt class="flex items-center gap-3 text-lg font-bold text-white">
+                                <img
+                                    src={d.emoji}
+                                    alt=""
+                                    loading="lazy"
+                                    class="w-7 h-7 shrink-0"
+                                />
+                                {d.label}
+                            </dt>
+                            <dd class="text-white/80 mt-1 md:mt-0">
+                                {d.body}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </section>
 
-				<div class="bg-white/5 rounded-xl p-6 border border-white/10">
-					<div class="flex items-start gap-4">
-						<div class="shrink-0">
-							<svg
-								class="w-8 h-8 text-[#31dcb2]"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-								></path>
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-xl font-bold text-white mb-2">
-								Federated Networks
-							</h3>
-							<p class="text-white/70">
-								Mastodon for micro-yapping, Pixelfed for art,
-								and more! All communicating via ActivityPub. One
-								protocol, endless pawsibilities.
-							</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="bg-white/5 rounded-xl p-6 border border-white/10">
-					<div class="flex items-start gap-4">
-						<div class="shrink-0">
-							<svg
-								class="w-8 h-8 text-[#31dcb2]"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-								></path>
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-xl font-bold text-white mb-2">
-								Own Your Data
-							</h3>
-							<p class="text-white/70">
-								Your posts, media, and identity live on your
-								communitie's server. Export, migrate, or back up
-								whenever you want.
-							</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="bg-white/5 rounded-xl p-6 border border-white/10">
-					<div class="flex items-start gap-4">
-						<div class="shrink-0">
-							<svg
-								class="w-8 h-8 text-[#31dcb2]"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-								></path>
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-xl font-bold text-white mb-2">
-								User Directory <span
-									class="text-xs bg-[#31dcb2] text-[#12384b] px-2 py-1 rounded ml-1"
-									>Beta</span
-								>
-							</h3>
-							<p class="text-white/70">
-								Discover furries across the fediverse in one
-								place. Search and browse users from different
-								instances (currently in beta).
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</main>
+        <!-- Close: share -->
+        <section class="py-12 md:py-16 border-t border-white/10">
+            <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+            >
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">
+                        Know someone who&rsquo;d love this?
+                    </h2>
+                    <p class="text-white/80 mt-2">
+                        Share the link. The fandom grows one friend at a time,
+                        and they&rsquo;ll thank you for the invite.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <button
+                        id="share-link-btn"
+                        class="bg-[#31dcb2] text-[#0A2B49] font-semibold px-6 py-3 hover:bg-white transition-colors cursor-pointer"
+                    >
+                        Copy this link
+                    </button>
+                    <p
+                        id="share-confirmation"
+                        class="text-white/70 text-sm mt-2 hidden"
+                    >
+                        Copied!
+                    </p>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
 </Layout>
+
+<script>
+    const shareBtn = document.getElementById("share-link-btn");
+    const confirmation = document.getElementById("share-confirmation");
+
+    shareBtn?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            if (confirmation) confirmation.classList.remove("hidden");
+        } catch (err) {
+            // Clipboard may be unavailable (e.g. non-secure context); show the URL as fallback.
+            const fallback = window.prompt("Copy the link:", window.location.href);
+            if (fallback && confirmation) confirmation.classList.remove("hidden");
+        }
+    });
+</script>

@@ -2,6 +2,7 @@
 export const prerender = false;
 import Layout from "../../layouts/Layout.astro";
 import { prisma } from "../../lib/prisma";
+import { randomPackEmoji } from "../../utils/furry-emoji";
 
 const user = Astro.locals.user;
 
@@ -181,23 +182,37 @@ const userInstances = await prisma.instance.findMany({
                                                 </p>
                                             )}
                                             <div class="flex gap-4 text-xs text-white/50 flex-wrap mb-3">
-                                                <span>
-                                                    👥{" "}
+                                                <span class="inline-flex items-center gap-1.5">
+                                                    <img
+                                                        src={randomPackEmoji("uwu")}
+                                                        alt=""
+                                                        class="w-4 h-4"
+                                                        loading="lazy"
+                                                    />{" "}
                                                     {instance.userCount?.toLocaleString() ||
                                                         0}{" "}
                                                     users
                                                 </span>
                                                 {instance.country && (
-                                                    <span>
-                                                        📍 {instance.country}
+                                                    <span class="inline-flex items-center gap-1.5">
+                                                        <img
+                                                            src={randomPackEmoji("happy")}
+                                                            alt=""
+                                                            class="w-4 h-4"
+                                                            loading="lazy"
+                                                        />{" "}
+                                                        {instance.country}
                                                     </span>
                                                 )}
                                                 {instance.primaryLanguage && (
-                                                    <span>
-                                                        🌐{" "}
-                                                        {
-                                                            instance.primaryLanguage
-                                                        }
+                                                    <span class="inline-flex items-center gap-1.5">
+                                                        <img
+                                                            src={randomPackEmoji("think")}
+                                                            alt=""
+                                                            class="w-4 h-4"
+                                                            loading="lazy"
+                                                        />{" "}
+                                                        {instance.primaryLanguage}
                                                     </span>
                                                 )}
                                             </div>

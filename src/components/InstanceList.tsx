@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from "react";
 import { QueryClient, QueryClientProvider, useQuery, keepPreviousData } from "@tanstack/react-query";
+import { randomPackEmoji } from "../utils/furry-emoji";
 
 interface Instance {
     id: string;
@@ -48,6 +49,60 @@ const typeColors: Record<string, string> = {
     funkwhale: "bg-green-500/20 text-green-300 border-green-500/50",
 };
 
+const typeExplainers: Record<string, { title: string; body: string; url?: string; linkLabel?: string }> = {
+    all: {
+        title: "Servers run different software",
+        body: "Every instance runs one of a few open-source platforms. Pick a type above to find out what it is and what it's good at.",
+    },
+    mastodon: {
+        title: "Mastodon",
+        body: "The most widely used fediverse software. A microblog like Twitter/X, except it's run by communities instead of one company, and any server can follow any other.",
+        url: "https://joinmastodon.org",
+        linkLabel: "Learn about Mastodon",
+    },
+    misskey: {
+        title: "Misskey (and forks like Sharkey, Firefish, Iceshrimp)",
+        body: "A feature-rich microblog with emoji reactions, custom emoji, and playful profile pages. Its forks each add their own twist.",
+        url: "https://misskey-hub.net",
+        linkLabel: "Learn about Misskey",
+    },
+    funkwhale: {
+        title: "Funkwhale",
+        body: "Built for audio: share and stream music, podcasts, and radio with anyone else on the network.",
+        url: "https://funkwhale.audio",
+        linkLabel: "Learn about Funkwhale",
+    },
+    pixelfed: {
+        title: "Pixelfed",
+        body: "Photo sharing, like a community-owned Instagram. Great for art and image-first feeds, and you can follow Misskey and Mastodon profiles from it too.",
+        url: "https://pixelfed.org",
+        linkLabel: "Learn about Pixelfed",
+    },
+};
+
+function TypeExplainer({ type }: { type: string }) {
+    const info = typeExplainers[type] ?? typeExplainers.all;
+    return (
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#31dcb2]/40 bg-[#0D3559] p-4 shadow-lg">
+            <img src="/emojis/neofox/neofox_notice.png" alt="!" className="mt-0.5 h-6 w-6 shrink-0" loading="lazy" />
+            <div className="min-w-0">
+                <h2 className="text-sm font-bold text-white">{info.title}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{info.body}</p>
+                {info.url ? (
+                    <a
+                        href={info.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-block text-xs font-semibold text-[#31dcb2] hover:underline"
+                    >
+                        {info.linkLabel} →
+                    </a>
+                ) : null}
+            </div>
+        </div>
+    );
+}
+
 async function fetchInstances({ queryKey }: { queryKey: [string, Record<string, string>] }): Promise<FetchInstancesResponse> {
     const [_key, params] = queryKey;
     const searchParams = new URLSearchParams(params);
@@ -72,6 +127,13 @@ function shuffleInstances(instances: Instance[]): Instance[] {
 function InstanceCard({ instance }: { instance: Instance }) {
     const typeColor = typeColors[instance.instanceType] || "bg-white/10 text-white/70 border-white/30";
     const cardLink = instance.customInviteLink || `https://${instance.domain}`;
+    // Picked once per card, so they do not change on every re-render.
+    const [emoji] = useState(() => ({
+        users: randomPackEmoji("uwu"),
+        country: randomPackEmoji("happy"),
+        language: randomPackEmoji("think"),
+        heart: randomPackEmoji("heart"),
+    }));
 
     const handleCardClick = (e: React.MouseEvent) => {
         if ((e.target as HTMLElement).closest("a")) return;
@@ -121,9 +183,9 @@ function InstanceCard({ instance }: { instance: Instance }) {
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{instance.description}</p>
                 )}
                 <div className="flex gap-4 text-xs text-white/50 flex-wrap mb-3">
-                    <span>👥 {instance.userCount?.toLocaleString() || 0} users</span>
-                    {instance.country && <span>📍 {instance.country}</span>}
-                    {instance.primaryLanguage && <span>🌐 {instance.primaryLanguage}</span>}
+                    <span className="inline-flex items-center gap-1.5"><img src={emoji.users} alt="" className="w-4 h-4" loading="lazy" /> {instance.userCount?.toLocaleString() || 0} users</span>
+                    {instance.country && <span className="inline-flex items-center gap-1.5"><img src={emoji.country} alt="" className="w-4 h-4" loading="lazy" />{instance.country}</span>}
+                    {instance.primaryLanguage && <span className="inline-flex items-center gap-1.5"><img src={emoji.language} alt="" className="w-4 h-4" loading="lazy" />{instance.primaryLanguage}</span>}
                 </div>
                 {instance.donationLink && (
                     <div className="pt-3 border-t border-white/10">
@@ -134,9 +196,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
                             onClick={(e) => e.stopPropagation()}
                             className="text-xs text-[#31dcb2] hover:underline flex items-center gap-1"
                         >
-                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                            </svg>
+                            <img src={emoji.heart} alt="" className="w-4 h-4" loading="lazy" />
                             Support this instance
                         </a>
                     </div>
@@ -284,6 +344,8 @@ function InstanceListContent() {
                     </div>
                 </div>
             </div>
+
+            <TypeExplainer type={typeFilter} />
 
             {isLoading ? (
                 <div className="space-y-4">

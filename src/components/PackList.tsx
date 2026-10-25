@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import PackStatusBadge from "./PackStatusBadge";
 import { QueryClient, QueryClientProvider, useInfiniteQuery, keepPreviousData } from "@tanstack/react-query";
+import CardHint from "./CardHint";
 
 // --- Types ---
 interface Pack {
@@ -67,16 +68,16 @@ function SkeletonCard() {
 }
 
 // --- Pack card ---
-function PackCard({ pack }: { pack: Pack }) {
+function PackCard({ pack, showHint = false }: { pack: Pack; showHint?: boolean }) {
     const accountCount = pack._count?.accounts ?? pack.numAccounts ?? 0;
 
     return (
         <a
             href={`/packs/${pack.slug}`}
-            className="block bg-white/5 rounded-xl border border-white/10 overflow-hidden no-underline hover:border-[#31dcb2]/40 transition-colors group"
+            className="relative block bg-white/5 rounded-xl border border-white/10 no-underline hover:border-[#31dcb2]/40 transition-colors group"
         >
             {pack.splashImage ? (
-                <div className="aspect-[2/1] relative overflow-hidden">
+                <div className="aspect-[2/1] relative overflow-hidden rounded-t-xl">
                     <img
                         src={pack.splashImage}
                         alt={pack.title}
@@ -89,7 +90,7 @@ function PackCard({ pack }: { pack: Pack }) {
                     />
                 </div>
             ) : (
-                <div className="aspect-[2/1] bg-linear-to-br from-pink-500 to-purple-600" />
+                <div className="aspect-[2/1] bg-linear-to-br from-pink-500 to-purple-600 rounded-t-xl" />
             )}
             <div className="p-5">
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -105,6 +106,18 @@ function PackCard({ pack }: { pack: Pack }) {
                 </div>
                 <div className="flex flex-wrap gap-2"></div>
             </div>
+            {showHint ? (
+                <CardHint
+                    title="What's a starter pack?"
+                    side="left"
+                    storageKey="ff-pack-hint-seen"
+                    defaultOpen
+                >
+                    A ready-made list of real fediverse accounts, usually around
+                    a theme. Open one and follow everyone at once, or just pick
+                    the ones you like.
+                </CardHint>
+            ) : null}
         </a>
     );
 }
@@ -312,8 +325,8 @@ function PackListContent() {
             {packs.length > 0 && (
                 <>
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                        {packs.map((pack) => (
-                            <PackCard key={pack.id} pack={pack} />
+                        {packs.map((pack, i) => (
+                            <PackCard key={pack.id} pack={pack} showHint={i === 0} />
                         ))}
                     </div>
 

@@ -17,7 +17,7 @@ const userImage = user?.image || null;
 ---
 
 <div id="navbar-container">
-    <nav class="bg-[#005458] text-[#31dcb2] shadow-lg">
+    <nav class="bg-[#005458] text-[#31dcb2]">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
@@ -39,7 +39,7 @@ const userImage = user?.image || null;
                             <li>
                                 <a
                                     href={link.href}
-                                    class="text-white no-underline hover:bg-white/10 px-3 py-2 rounded-md transition-colors"
+                                    class="text-white no-underline hover:bg-[#31dcb2] hover:text-[#0A2B49] px-3 py-2 rounded-md transition-colors"
                                 >
                                     {link.label}
                                 </a>
@@ -51,7 +51,7 @@ const userImage = user?.image || null;
                             <li class="relative">
                                 <button
                                     id="user-menu-button"
-                                    class="flex items-center gap-2 text-white hover:bg-white/10 px-3 py-2 rounded-md transition-colors h-full"
+                                    class="flex items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] px-3 py-2 rounded-md transition-colors h-full"
                                     aria-expanded="false"
                                     aria-haspopup="true"
                                 >
@@ -87,7 +87,7 @@ const userImage = user?.image || null;
                                     <div class="p-2">
                                         <a
                                             href="/auth/dashboard"
-                                            class="flex items-center gap-2 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors no-underline"
+                                            class="flex items-center gap-2 px-3 py-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] rounded-md transition-colors no-underline"
                                         >
                                             <svg
                                                 class="w-4 h-4 shrink-0"
@@ -109,7 +109,7 @@ const userImage = user?.image || null;
                                                 <>
                                                     <a
                                                         href="/admin"
-                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors no-underline"
+                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] rounded-md transition-colors no-underline"
                                                     >
                                                         <svg
                                                             class="w-4 h-4 shrink-0"
@@ -128,7 +128,7 @@ const userImage = user?.image || null;
                                                     </a>
                                                     <a
                                                         href="/admin/users"
-                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors no-underline"
+                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] rounded-md transition-colors no-underline"
                                                     >
                                                         <svg
                                                             class="w-4 h-4 shrink-0"
@@ -147,7 +147,7 @@ const userImage = user?.image || null;
                                                     </a>
                                                     <a
                                                         href="/admin/instances"
-                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors no-underline"
+                                                        class="flex items-center gap-2 px-3 py-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] rounded-md transition-colors no-underline"
                                                     >
                                                         <svg
                                                             class="w-4 h-4 shrink-0"
@@ -166,7 +166,7 @@ const userImage = user?.image || null;
                                                     </a>
                                                     <a
                                                          href="/admin/packs"
-                                                         class="flex items-center gap-2 px-3 py-2 text-white hover:bg-white/10 rounded-md transition-colors no-underline"
+                                                         class="flex items-center gap-2 px-3 py-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] rounded-md transition-colors no-underline"
                                                      >
                                                          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                                                          Starter Packs
@@ -177,7 +177,7 @@ const userImage = user?.image || null;
                                         <a
                                             id="logout-btn"
                                             href="/auth/logout"
-                                            class="flex items-center gap-2 px-3 py-2 text-red-300 hover:bg-white/10 rounded-md transition-colors no-underline"
+                                            class="flex items-center gap-2 px-3 py-2 text-red-300 hover:text-white rounded-md transition-colors no-underline"
                                         >
                                             <svg
                                                 class="w-4 h-4 shrink-0"
@@ -201,7 +201,7 @@ const userImage = user?.image || null;
                             <li>
                                 <a
                                     href="/auth/login"
-                                    class="text-white no-underline hover:bg-white/10 px-3 py-2 rounded-md transition-colors"
+                                    class="text-white no-underline hover:bg-[#31dcb2] hover:text-[#0A2B49] px-3 py-2 rounded-md transition-colors"
                                 >
                                     Login
                                 </a>
@@ -213,7 +213,7 @@ const userImage = user?.image || null;
                 <!-- Mobile Hamburger Button -->
                 <button
                     id="mobile-menu-button"
-                    class="lg:hidden p-2 rounded-md hover:bg-white/10 transition-colors"
+                    class="lg:hidden p-2 rounded-md hover:bg-[#31dcb2] hover:text-[#0A2B49] transition-colors"
                     aria-expanded="false"
                     aria-label="Toggle navigation"
                 >
@@ -263,7 +263,7 @@ const userImage = user?.image || null;
                             <li>
                                 <a
                                     href={link.href}
-                                    class="text-white no-underline hover:bg-white/10 block px-4 py-2 rounded-md transition-colors"
+                                    class="text-white no-underline hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors"
                                 >
                                     {link.label}
                                 </a>
@@ -292,7 +292,7 @@ const userImage = user?.image || null;
                                 <li>
                                     <a
                                         href="/auth/dashboard"
-                                        class="items-center gap-2 text-white hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                        class="items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors no-underline"
                                     >
                                         <svg
                                             class="w-5 h-5"
@@ -316,7 +316,7 @@ const userImage = user?.image || null;
                                             <li>
                                                 <a
                                                     href="/admin"
-                                                    class="flex items-center gap-2 text-white hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                                    class="flex items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <svg
                                                         class="w-5 h-5 shrink-0"
@@ -337,7 +337,7 @@ const userImage = user?.image || null;
                                             <li>
                                                 <a
                                                     href="/admin/users"
-                                                    class="flex items-center gap-2 text-white hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                                    class="flex items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <svg
                                                         class="w-5 h-5 shrink-0"
@@ -358,7 +358,7 @@ const userImage = user?.image || null;
                                             <li>
                                                 <a
                                                     href="/admin/instances"
-                                                    class="flex items-center gap-2 text-white hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                                    class="flex items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <svg
                                                         class="w-5 h-5 shrink-0"
@@ -379,7 +379,7 @@ const userImage = user?.image || null;
                                             <li>
                                                 <a
                                                     href="/admin/packs"
-                                                    class="flex items-center gap-2 text-white hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                                    class="flex items-center gap-2 text-white hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                                                     Starter Packs
@@ -392,7 +392,7 @@ const userImage = user?.image || null;
                                     <a
                                         href="/auth/logout"
                                         id="mobile-logout-btn"
-                                        class="items-center gap-2 text-red-300 hover:bg-white/10 block px-4 py-2 rounded-md transition-colors no-underline"
+                                        class="items-center gap-2 text-red-300 hover:text-white block px-4 py-2 rounded-md transition-colors no-underline"
                                     >
                                         <svg
                                             class="w-5 h-5 shrink-0"
@@ -415,7 +415,7 @@ const userImage = user?.image || null;
                             <li>
                                 <a
                                     href="/auth/login"
-                                    class="text-white no-underline hover:bg-white/10 block px-4 py-2 rounded-md transition-colors"
+                                    class="text-white no-underline hover:bg-[#31dcb2] hover:text-[#0A2B49] block px-4 py-2 rounded-md transition-colors"
                                 >
                                     Login
                                 </a>
