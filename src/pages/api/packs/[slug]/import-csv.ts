@@ -77,21 +77,22 @@ function parseActivityPubUrl(raw: string): string | null {
 /**
  * Parse CSV lines into account handles.
  *
- * Detects the format by inspecting the first column header:
+ * The header row is optional. Detects the format by its first column:
  *   - Contains "list" (case-insensitive) → lists.csv format:
  *     `List name,@user@instance`: extracts the second column.
  *   - Otherwise → extracts the first column
  *     (e.g. following_accounts.csv: `Account address,Show boosts,...`).
  */
 function parseCsvHandles(lines: string[]): string[] {
-    if (lines.length < 2) return [];
+    if (lines.length === 0) return [];
 
-    const header = lines[0];
-    const firstCol = parseCsvLine(header)[0]?.toLowerCase() || "";
-    const isListFormat = firstCol.includes("list");
+    // A plain list without a header row starts with an account right away.
+    const firstCol = parseCsvLine(lines[0])[0]?.toLowerCase() || "";
+    const hasHeader = !isValidHandle(normalizeHandle(firstCol));
+    const isListFormat = hasHeader && firstCol.includes("list");
 
     const handles: string[] = [];
-    for (let i = 1; i < lines.length; i++) {
+    for (let i = hasHeader ? 1 : 0; i < lines.length; i++) {
         const cols = parseCsvLine(lines[i]);
         if (cols.length === 0) continue;
 
@@ -224,7 +225,7 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
         } else {
             const lines = fileText.split("\n").filter((l) => l.trim().length > 0);
 
-            if (lines.length < 2) {
+            if (lines.length === 0) {
                 return new Response(
                     JSON.stringify({ error: `${fileLabel} is empty or has no data rows` }),
                     { status: 400, headers: { "Content-Type": "application/json" } }
@@ -297,12 +298,12 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
             where: { starterPackId: target.id },
         });
 
-        // Check for existing handle-based accounts in this pack
-        const existingHandleAccounts = await prisma.starterPackAccount.findMany({
-            where: { starterPackId: target.id, handle: { not: null } },
-            select: { handle: true },
+        // Everyone already in this pack, as a linked profile or a handle
+        const existingAccounts = await prisma.starterPackAccount.findMany({
+            where: { starterPackId: target.id },
+            select: { handle: true, linkedProfile: { select: { acct: true, instanceDomain: true } } },
         });
-        const existingHandleSet = new Set(existingHandleAccounts.map((a) => a.handle));
+        const existingHandleSet = new Set(existingAccounts.map(packAccountHandle));
 
         const maxToAdd = 150 - currentCount;
 
@@ -315,6 +316,8 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
             (h) => !existingHandleSet.has(h),
         );
         const handlesToAdd = newUnmatchedHandles.slice(0, remainingSlots);
+        const overLimit = matchedIds.length - profileIdsToAdd.length
+            + newUnmatchedHandles.length - handlesToAdd.length;
 
         // Build create data for both profile-linked and handle-based accounts
         const createData: Array<{
@@ -413,6 +416,7 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
             JSON.stringify({
                 imported,
                 skipped,
+                overLimit,
                 optedOut: optedOutCount,
                 total: handles.length,
                 matchedInDb: matchedProfiles.length,
