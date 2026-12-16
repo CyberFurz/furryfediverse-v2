@@ -74,7 +74,7 @@ function SkeletonShare() {
 function AccountCard({ a }: { a: PackAccount }) {
     const bluesky = isBlueskyBridgedHandle(a.handle);
     return (
-        <div className={`rounded-xl p-4 border ${bluesky ? BLUESKY_CARD_CLASSES : "bg-white/5 border-white/10"}`}>
+        <div className={`rounded-xl p-4 border ${bluesky ? BLUESKY_CARD_CLASSES : "bg-surface border-white/10"}`}>
             <div className="flex items-center gap-3 mb-2">
                 <div className="relative shrink-0">
                     {a.avatar ? (
@@ -373,7 +373,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
             {/* Hero: splash with header blended over its lower portion */}
             <div className="relative">
-                <div className="relative aspect-[1200/630] rounded-t-xl overflow-hidden">
+                <div className="relative aspect-[1200/630] rounded-t-xl overflow-hidden mask-b-from-60% mask-b-to-100%">
                     {pack.splash_image ? (
                         <img src={pack.splash_image} alt={pack.title} className="w-full h-full object-cover" />
                     ) : (
@@ -525,7 +525,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                     )}
                 </div>
             ) : (
-                <div className="p-4 rounded-xl text-sm border bg-white/5 border-white/10 text-white/60">
+                <div className="p-4 rounded-xl text-sm border bg-surface border-white/10 text-white/60">
                     <a href="/auth/settings" className="text-[#31dcb2] hover:underline font-medium">Log in</a>
                     {" "}to follow accounts in this pack, or{" "}
                     <a href={`/api/packs/${slug}/follow?format=csv`} className="text-[#31dcb2] hover:underline" download>

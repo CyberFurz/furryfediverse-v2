@@ -160,7 +160,7 @@ function RowName({ name, bluesky }: { name: string; bluesky: boolean }) {
 
 const rowClasses = (bluesky: boolean) =>
   `flex items-center gap-3 p-4 rounded-xl border transition-colors ${
-    bluesky ? BLUESKY_CARD_CLASSES : "bg-white/5 border-white/10 hover:border-white/20"
+    bluesky ? BLUESKY_CARD_CLASSES : "bg-surface border-white/10 hover:border-white/20"
   }`;
 
 // --- Account row ---
