@@ -2,6 +2,8 @@
 export const prerender = false;
 import Layout from "../../../layouts/Layout.astro";
 import PackAccounts from "../../../components/PackAccounts";
+import { isAdmin } from "../../../lib/api-helpers";
+import { isLivePack } from "../../../lib/packs/revisions";
 import { prisma } from "../../../lib/prisma";
 const user = Astro.locals.user;
 const { slug } = Astro.params;
@@ -9,12 +11,15 @@ if (!slug) return Astro.redirect("/packs");
 
 const pack = await prisma.starterPack.findFirst({
     where: { slug, deletedAt: null },
-    select: { title: true },
+    select: { title: true, status: true, publishedAt: true, createdById: true },
 });
 
 if (!user) {
     return Astro.redirect("/auth/login?redirect=/packs/" + slug + "/accounts");
 }
+
+// Don't reveal the title of a pack that isn't live to other users.
+const showTitle = pack && (isLivePack(pack) || pack.createdById === user.id || isAdmin(user));
 ---
 
 <Layout title="Manage Accounts - Furry Fediverse">
@@ -30,7 +35,7 @@ if (!user) {
                 >
                 <i class="fa-solid fa-chevron-right w-4 h-4 text-[#12384b]"></i>
                 <a href={`/packs/${slug}`} class="text-[#12384b] font-semibold"
-                    >{pack?.title ?? "Pack"}</a
+                    >{showTitle ? pack.title : "Pack"}</a
                 >
                 <i class="fa-solid fa-chevron-right w-4 h-4 text-[#12384b]"></i>
                 <span class="text-[#12384b] font-semibold">Manage Accounts</span>
