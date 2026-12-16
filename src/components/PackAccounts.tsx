@@ -21,6 +21,7 @@ interface PackAccount {
   handle: string;
   displayName?: string | null;
   avatarUrl?: string | null;
+  profileUrl?: string | null;
 }
 
 interface SearchResponse {
@@ -221,6 +222,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
   const [statuses, setStatuses] = useState<Record<string, "added" | "removed">>({});
   const [scopeStatus, setScopeStatus] = useState<RemoteLookupScopeStatus | null | undefined>(undefined);
   const [notice, setNotice] = useState<string | null>(null);
+  const [lastRemoved, setLastRemoved] = useState<PackAccount | null>(null);
 
   // Result of returning from a re-authorization redirect
   useEffect(() => {
@@ -345,6 +347,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to remove account");
       const d = await res.json();
       setPackAccounts((prev) => prev.filter((a) => a.handle !== h));
+      setLastRemoved(acct);
       if (d.numAccounts !== undefined) {
         setTotalInPack(d.numAccounts);
       } else {
@@ -354,6 +357,30 @@ export default function PackAccounts({ slug }: { slug: string }) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally { setToggling((p) => ({ ...p, [h]: false })); }
   }, [slug, toggling]);
+
+  // Removing saves right away, so offer a way back for a little while.
+  useEffect(() => {
+    if (!lastRemoved) return;
+    const t = setTimeout(() => setLastRemoved(null), 10000);
+    return () => clearTimeout(t);
+  }, [lastRemoved]);
+
+  const handleUndoRemove = useCallback(async (acct: PackAccount) => {
+    setLastRemoved(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/packs/${slug}/accounts`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(acct.linkedProfileId
+          ? { linkedProfileId: acct.linkedProfileId }
+          : { handle: acct.handle, displayName: acct.displayName, avatarUrl: acct.avatarUrl, profileUrl: acct.profileUrl }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to add the account back");
+      refreshPackData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    }
+  }, [slug, refreshPackData]);
 
   const handleToggleRemote = useCallback(async (acct: RemoteAccount) => {
     const h = acct.handle;
@@ -547,6 +574,16 @@ export default function PackAccounts({ slug }: { slug: string }) {
           })}
         </div>
       )}
+
+      {/* Undo, fixed to the screen so it is visible anywhere in a long list */}
+      <div role="status" className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 pointer-events-none">
+        {lastRemoved && (
+          <div className="pointer-events-auto flex items-center gap-4 max-w-full px-4 py-3 rounded-lg bg-[#0D3559] border border-white/20 shadow-lg text-sm text-white">
+            <span className="truncate">Removed {lastRemoved.displayName || `@${lastRemoved.handle}`}</span>
+            <button onClick={() => handleUndoRemove(lastRemoved)} className="shrink-0 text-[#31dcb2] font-semibold hover:underline">Undo</button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

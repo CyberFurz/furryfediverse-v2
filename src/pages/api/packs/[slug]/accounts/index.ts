@@ -88,6 +88,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
                     handle: true,
                     displayName: true,
                     avatarUrl: true,
+                    profileUrl: true,
                     linkedProfileId: true,
                     linkedProfile: { select: { acct: true, instanceDomain: true, displayName: true, avatarUrl: true } },
                 },
@@ -117,6 +118,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
             handle: packAccountHandle(row) ?? row.handle ?? "",
             displayName: (row.linkedProfile ?? row).displayName,
             avatarUrl: (row.linkedProfile ?? row).avatarUrl,
+            profileUrl: row.profileUrl,
         })).filter((a) => a.handle);
 
         const handleSet = new Set(packAccounts.map((a) => a.handle));
