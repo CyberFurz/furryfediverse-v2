@@ -12,6 +12,13 @@
     background-attachment: fixed;
 }
 
+/* Pages sit on a solid column, so the art only shows in the side gutters. The
+   fill reaches a little past the content and is cut off at the edge of <main>.
+   Add "show-art" to <main> on pages that bring their own panel. */
+.site-bg main:not(.show-art) {
+    background: linear-gradient(#0A2B49, #0A2B49) center / calc(100% + 3rem) calc(100% + 3rem) no-repeat content-box border-box;
+}
+
 /* Weasyl-flat surface language in the site's own palette: matte fills,
    sharp corners, structural rules, no glass or glow. */
 .panel {
