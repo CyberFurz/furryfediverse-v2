@@ -67,7 +67,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
                 where,
                 skip,
                 take: limit,
-                orderBy: { followersCount: "desc" },
+                orderBy: [{ followersCount: "desc" }, { id: "asc" }],
             }),
             prisma.linkedProfile.count({ where }),
             // Always fetch handle-based accounts in this pack

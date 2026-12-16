@@ -265,7 +265,13 @@ export default function PackAccounts({ slug }: { slug: string }) {
       const res = await fetch(`/api/packs/${slug}/accounts?${sp}`);
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to search accounts");
       const d: SearchResponse = await res.json();
-      setResults(d.accounts || []);
+      const found = d.accounts || [];
+      setResults((prev) => {
+        if (!append) return found;
+        const seen = new Set(prev.map((r) => r.linkedProfileId));
+        return [...prev, ...found.filter((r) => !seen.has(r.linkedProfileId))];
+      });
+      // Not paginated: the server returns these in full with every page.
       setHandleAccounts(d.handleAccounts || []);
       setRemoteAccounts(d.remoteAccounts || []);
       if ("scopeStatus" in d) setScopeStatus(d.scopeStatus);
