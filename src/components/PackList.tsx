@@ -68,7 +68,7 @@ function SkeletonCard() {
 }
 
 // --- Pack card ---
-function PackCard({ pack, showHint = false }: { pack: Pack; showHint?: boolean }) {
+function PackCard({ pack, showHint = false, showStatus = false }: { pack: Pack; showHint?: boolean; showStatus?: boolean }) {
     const accountCount = pack._count?.accounts ?? pack.numAccounts ?? 0;
 
     return (
@@ -94,8 +94,8 @@ function PackCard({ pack, showHint = false }: { pack: Pack; showHint?: boolean }
             )}
             <div className="p-5">
                 <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-bold text-white text-lg truncate">{pack.title}</h3>
-                    <PackStatusBadge status={pack.status} publishedAt={pack.publishedAt} />
+                    <h3 className="font-bold text-white text-lg leading-snug line-clamp-2 break-words min-w-0">{pack.title}</h3>
+                    {showStatus ? <PackStatusBadge status={pack.status} publishedAt={pack.publishedAt} /> : null}
                 </div>
                 {pack.description && (
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{pack.description}</p>
@@ -186,7 +186,7 @@ function PackListContent() {
     return (
         <div>
             {/* Tabs */}
-            <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1 border border-white/10 w-fit">
+            <div className="grid grid-cols-3 sm:flex gap-1 mb-6 bg-white/5 rounded-xl p-1 border border-white/10 sm:w-fit">
                 {[
                     { key: "community" as const, label: "Community" },
                     { key: "your" as const, label: "Your Starter Packs" },
@@ -195,7 +195,7 @@ function PackListContent() {
                     <button
                         key={t.key}
                         onClick={() => handleTabChange(t.key)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${tab === t.key
+                        className={`px-2 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors sm:whitespace-nowrap ${tab === t.key
                             ? "bg-[#31dcb2] text-[#12384b]"
                             : "text-white/60 hover:text-white hover:bg-white/5"
                         }`}
@@ -326,7 +326,7 @@ function PackListContent() {
                 <>
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                         {packs.map((pack, i) => (
-                            <PackCard key={pack.id} pack={pack} showHint={i === 0} />
+                            <PackCard key={pack.id} pack={pack} showHint={i === 0} showStatus={tab === "your"} />
                         ))}
                     </div>
 
