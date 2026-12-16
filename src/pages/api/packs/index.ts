@@ -3,6 +3,40 @@ export const prerender = false;
 import type { APIRoute } from "astro";
 import { prisma } from "../../../lib/prisma";
 import { requireUser, validatePackTextField } from "../../../lib/api-helpers";
+import { canonicalHandle, normalizeHandle, parseHandle } from "../../../lib/social/handles";
+
+/**
+ * Pack account rows for a searched fediverse account: "user@domain" matches
+ * that account, a bare "user" matches that exact username on any server.
+ */
+function accountMatches(input: string) {
+    const ci = "insensitive" as const;
+    const handle = canonicalHandle(normalizeHandle(input));
+    const parsed = parseHandle(handle);
+    // Prisma compiles these filters to ILIKE without escaping, so "_" in a
+    // username would match any character.
+    const esc = (s: string) => s.replace(/[\\%_]/g, "\\$&");
+
+    const handleFilter = parsed
+        ? { equals: esc(handle), mode: ci }
+        : { startsWith: `${esc(handle)}@`, mode: ci };
+    const profileFilters = parsed
+        ? [
+            { acct: handleFilter },
+            {
+                acct: { equals: esc(parsed.username), mode: ci },
+                instanceDomain: { equals: esc(parsed.domain), mode: ci },
+            },
+        ]
+        : [{ acct: { equals: esc(handle), mode: ci } }, { acct: handleFilter }];
+
+    return {
+        OR: [
+            { handle: handleFilter },
+            { linkedProfile: { isActive: true, OR: profileFilters } },
+        ],
+    };
+}
 
 export const GET: APIRoute = async ({ url, locals }) => {
     try {
@@ -33,36 +67,30 @@ export const GET: APIRoute = async ({ url, locals }) => {
             where.createdById = user.id;
         } else if (tab === "containing") {
             const username = url.searchParams.get("username");
-            let linkedProfileIds: string[] = [];
 
-            if (session && user) {
-                const profiles = await prisma.linkedProfile.findMany({
-                    where: { userId: user.id, isActive: true },
-                    select: { id: true },
-                });
-                linkedProfileIds = profiles.map((p) => p.id);
-            } else if (username) {
-                const profile = await prisma.linkedProfile.findFirst({
-                    where: { acct: { contains: username, mode: "insensitive" }, isActive: true },
-                    select: { id: true },
-                });
-                if (profile) {
-                    linkedProfileIds = [profile.id];
+            if (username) {
+                where.accounts = { some: accountMatches(username) };
+            } else {
+                const profiles = session && user
+                    ? await prisma.linkedProfile.findMany({
+                        where: { userId: user.id, isActive: true },
+                        select: { id: true },
+                    })
+                    : [];
+
+                if (profiles.length === 0) {
+                    return new Response(
+                        JSON.stringify({ packs: [], pagination: { page, limit, totalCount: 0, totalPages: 0 } }),
+                        { status: 200, headers: { "Content-Type": "application/json" } }
+                    );
                 }
-            }
 
-            if (linkedProfileIds.length === 0) {
-                return new Response(
-                    JSON.stringify({ packs: [], pagination: { page, limit, totalCount: 0, totalPages: 0 } }),
-                    { status: 200, headers: { "Content-Type": "application/json" } }
-                );
+                where.accounts = {
+                    some: {
+                        linkedProfileId: { in: profiles.map((p) => p.id) },
+                    },
+                };
             }
-
-            where.accounts = {
-                some: {
-                    linkedProfileId: { in: linkedProfileIds },
-                },
-            };
 
             // Only approved, published packs may be discovered via
             // "containing" — same gate as the community tab, so draft /
