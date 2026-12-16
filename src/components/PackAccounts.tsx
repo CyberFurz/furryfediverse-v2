@@ -47,7 +47,7 @@ const spin = <FontAwesomeIcon icon={faSpinner} spin className="w-3 h-3 text-whit
 
 const checkIcon = <FontAwesomeIcon icon={faCheck} className="w-3 h-3 text-[#12384b]" />;
 
-const searchIcon = <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />;
+const searchIcon = <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />;
 
 const emptyIcon = <FontAwesomeIcon icon={faMagnifyingGlass} className="w-12 h-12 text-white/20 mx-auto mb-4" />;
 
@@ -116,12 +116,12 @@ function ScopeBanner({ status, slug }: { status: RemoteLookupScopeStatus | null;
         {status.missingScopes.map((m) => (
           <li key={m.scope} className="text-xs">
             <span className="text-white font-semibold">{m.label}</span>
-            <code className="ml-1 text-[10px] text-white/50 bg-white/10 px-1 py-0.5 rounded">{m.scope}</code>
+            <code className="ml-1 text-[10px] text-white/60 bg-white/10 px-1 py-0.5 rounded">{m.scope}</code>
             <p className="text-white/70 mt-0.5">{m.purpose}</p>
           </li>
         ))}
       </ul>
-      <p className="text-white/50 text-xs mb-3">
+      <p className="text-white/60 text-xs mb-3">
         You'll approve this on {status.instanceDomain} and come right back here. We never post, read your messages, or change your profile.
       </p>
       <button onClick={reauthorize} disabled={busy}
@@ -176,9 +176,9 @@ function AccountRow({ a, toggling, status, onToggle }: {
       <RowAvatar src={a.avatar} name={a.displayName} bluesky={bluesky} />
       <div className="min-w-0 flex-1">
         <RowName name={a.displayName || a.handle} bluesky={bluesky} />
-        <p className="text-white/50 text-xs truncate">{a.handle}</p>
+        <p className="text-white/60 text-xs truncate">{a.handle}</p>
       </div>
-      <div className="text-xs text-white/40 shrink-0 text-right min-w-[60px]">{a.followersCount.toLocaleString()} followers</div>
+      <div className="text-xs text-white/60 shrink-0 text-right min-w-[60px]">{a.followersCount.toLocaleString()} followers</div>
       <div className="shrink-0 flex items-center gap-2 min-w-[90px] justify-end">
         <button onClick={onToggle} disabled={toggling}
           className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
@@ -192,7 +192,7 @@ function AccountRow({ a, toggling, status, onToggle }: {
         </button>
         {label && (
           <span className={`text-xs font-medium ${
-            status === "added" ? "text-[#31dcb2]" : status === "removed" ? "text-amber-400" : "text-white/50"
+            status === "added" ? "text-[#31dcb2]" : status === "removed" ? "text-amber-400" : "text-white/60"
           }`}>{label}</span>
         )}
       </div>
@@ -370,7 +370,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
       <div className="bg-surface rounded-xl border border-white/10 p-4 md:p-6">
         <div className="flex items-center justify-between mb-3">
           <span className="text-sm text-white/80 font-medium">{totalInPack} of {MAX} accounts used</span>
-          <span className={`text-xs font-medium ${atLimit ? "text-amber-400" : "text-white/50"}`}>
+          <span className={`text-xs font-medium ${atLimit ? "text-amber-400" : "text-white/60"}`}>
             {atLimit ? "Full" : `${Math.round(pct)}%`}
           </span>
         </div>
@@ -379,7 +379,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
         </div>
         {atLimit && <p className="text-amber-400 text-xs mt-2">Maximum account limit reached. Remove some accounts to add more.</p>}
         {totalInPack > 0 && (
-          <p className="text-white/40 text-xs mt-3">
+          <p className="text-white/60 text-xs mt-3">
             Accounts imported via CSV are stored as handles, so they won't show avatars or bios yet,
             but <strong className="text-white/60">you can still follow them</strong> once the pack is published.
           </p>
@@ -401,9 +401,9 @@ export default function PackAccounts({ slug }: { slug: string }) {
           {searchIcon}
           <input type="text" value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by @user@instance, Bluesky handle, or display name..."
-            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors" />
+            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors" />
         </div>
-        {debounced && <p className="text-xs text-white/40 mt-2">{loading ? "Searching..." : `${totalCount} result${totalCount !== 1 ? "s" : ""} found`}</p>}
+        {debounced && <p className="text-xs text-white/60 mt-2">{loading ? "Searching..." : `${totalCount} result${totalCount !== 1 ? "s" : ""} found`}</p>}
       </div>
 
       {/* Error */}
@@ -416,9 +416,9 @@ export default function PackAccounts({ slug }: { slug: string }) {
       {!loading && !searched && (
         <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
           {emptyIcon}
-          <p className="text-white/50 text-lg mb-1">Search for accounts to add...</p>
-          <p className="text-white/30 text-sm">Type a fediverse handle or display name to find accounts</p>
-          <p className="text-white/30 text-xs mt-2">
+          <p className="text-white/60 text-lg mb-1">Search for accounts to add...</p>
+          <p className="text-white/60 text-sm">Type a fediverse handle or display name to find accounts</p>
+          <p className="text-white/60 text-xs mt-2">
             Bluesky accounts bridged via Bridgy Fed can be added too — enter their Bluesky handle (e.g. alice.bsky.social).
           </p>
         </div>
@@ -427,8 +427,8 @@ export default function PackAccounts({ slug }: { slug: string }) {
       {/* Empty results */}
       {!loading && searched && results.length === 0 && remoteAccounts.length === 0 && (
         <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
-          <p className="text-white/50 text-lg mb-1">No results</p>
-          <p className="text-white/30 text-sm">Try a different search term or check the spelling</p>
+          <p className="text-white/60 text-lg mb-1">No results</p>
+          <p className="text-white/60 text-sm">Try a different search term or check the spelling</p>
         </div>
       )}
 
@@ -451,7 +451,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
             className="px-8 py-3 bg-white/5 border border-white/20 text-white/80 rounded-lg hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-sm">
             {loadingMore ? "Loading..." : "Load More"}
           </button>
-          <p className="text-xs text-white/40">Showing {results.length} of {totalCount} accounts</p>
+          <p className="text-xs text-white/60">Showing {results.length} of {totalCount} accounts</p>
         </div>
       )}
 
@@ -470,9 +470,9 @@ export default function PackAccounts({ slug }: { slug: string }) {
                 <RowAvatar src={remoteAccount.avatar} name={remoteAccount.displayName} bluesky={bluesky} />
                 <div className="min-w-0 flex-1">
                   <RowName name={remoteAccount.displayName || remoteAccount.handle} bluesky={bluesky} />
-                  <p className="text-white/50 text-xs truncate">@{remoteAccount.handle}</p>
+                  <p className="text-white/60 text-xs truncate">@{remoteAccount.handle}</p>
                 </div>
-                <div className="text-xs text-white/40 shrink-0 text-right min-w-[60px]">
+                <div className="text-xs text-white/60 shrink-0 text-right min-w-[60px]">
                   {remoteAccount.followersCount.toLocaleString()} followers
                 </div>
                 <div className="shrink-0 flex items-center gap-2 min-w-[90px] justify-end">
@@ -506,10 +506,10 @@ export default function PackAccounts({ slug }: { slug: string }) {
               <RowAvatar src={acct.avatarUrl} name={acct.displayName} bluesky={bluesky} />
               <div className="min-w-0 flex-1">
                 <RowName name={acct.displayName || acct.handle} bluesky={bluesky} />
-                <p className="text-white/50 text-xs truncate">@{acct.handle}</p>
+                <p className="text-white/60 text-xs truncate">@{acct.handle}</p>
               </div>
               <button onClick={() => handleRemoveHandle(acct)} disabled={!!toggling[acct.handle]}
-                className="p-1.5 text-white/40 hover:text-red-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-lg hover:bg-white/5"
+                className="p-1.5 text-white/60 hover:text-red-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-lg hover:bg-white/5"
                 aria-label={`Remove ${acct.handle}`}
               >
                 {toggling[acct.handle] ? spin : (

@@ -182,7 +182,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
                 {instance.description && (
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{instance.description}</p>
                 )}
-                <div className="flex gap-4 text-xs text-white/50 flex-wrap mb-3">
+                <div className="flex gap-4 text-xs text-white/60 flex-wrap mb-3">
                     <span className="inline-flex items-center gap-1.5"><img src={emoji.users} alt="" className="w-6 h-6" loading="lazy" /> {instance.userCount?.toLocaleString() || 0} users</span>
                     {instance.country && <span className="inline-flex items-center gap-1.5"><img src={emoji.country} alt="" className="w-6 h-6" loading="lazy" />{instance.country}</span>}
                     {instance.primaryLanguage && <span className="inline-flex items-center gap-1.5"><img src={emoji.language} alt="" className="w-6 h-6" loading="lazy" />{instance.primaryLanguage}</span>}
@@ -308,7 +308,7 @@ function InstanceListContent() {
                             value={search}
                             onChange={handleSearchChange}
                             placeholder="Search by name, domain, or description..."
-                            className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+                            className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
                         />
                     </div>
                     <div>
@@ -363,7 +363,7 @@ function InstanceListContent() {
 
                     {data.pagination.totalPages > 1 && (
                         <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
-                            <p className="text-sm text-white/50">
+                            <p className="text-sm text-white/60">
                                 Showing {((data.pagination.page - 1) * data.pagination.limit) + 1}-
                                 {Math.min(data.pagination.page * data.pagination.limit, data.pagination.totalCount)} of{" "}
                                 {data.pagination.totalCount} instances
@@ -389,8 +389,8 @@ function InstanceListContent() {
                 </>
             ) : (
                 <div className="text-center py-16">
-                    <p className="text-white/50 text-lg">No instances found</p>
-                    <p className="text-white/40 text-sm mt-2">Try adjusting your filters or check back later</p>
+                    <p className="text-white/60 text-lg">No instances found</p>
+                    <p className="text-white/60 text-sm mt-2">Try adjusting your filters or check back later</p>
                 </div>
             )}
         </div>

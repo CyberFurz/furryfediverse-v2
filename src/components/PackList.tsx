@@ -100,7 +100,7 @@ function PackCard({ pack, showHint = false, showStatus = false }: { pack: Pack; 
                 {pack.description && (
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{pack.description}</p>
                 )}
-                <div className="flex items-center gap-4 text-xs text-white/50 mb-3">
+                <div className="flex items-center gap-4 text-xs text-white/60 mb-3">
                     <span>by {pack.createdBy.name}</span>
                     <span>{accountCount} {accountCount === 1 ? "account" : "accounts"}</span>
                 </div>
@@ -212,14 +212,14 @@ function PackListContent() {
                         Search
                     </label>
                     <div className="relative">
-                        <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                        <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
                         <input
                             id="pack-search"
                             type="text"
                             value={searchInput}
                             onChange={(e) => setSearchInput(e.target.value)}
                             placeholder="Search packs..."
-                            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+                            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
                         />
                     </div>
                 </div>
@@ -253,7 +253,7 @@ function PackListContent() {
                             onChange={(e) => setUsernameInput(e.target.value)}
                             onKeyDown={handleUsernameKeyDown}
                             placeholder="@username@domain"
-                            className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+                            className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
                         />
                         <button
                             onClick={handleUsernameSearch}
@@ -272,7 +272,7 @@ function PackListContent() {
             {isAuthError && (
                 <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Authentication Required</p>
-                    <p className="text-white/40 text-sm mb-4">Please log in to see your starter packs</p>
+                    <p className="text-white/60 text-sm mb-4">Please log in to see your starter packs</p>
                     <a
                         href="/auth/login"
                         className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline"
@@ -295,7 +295,7 @@ function PackListContent() {
             {isError && !isAuthError && (
                 <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-                    <p className="text-white/40 text-sm mb-4">
+                    <p className="text-white/60 text-sm mb-4">
                         {error instanceof Error ? error.message : "Failed to load packs"}
                     </p>
                     <button
@@ -310,8 +310,8 @@ function PackListContent() {
             {/* Empty */}
             {!isLoading && !isError && packs.length === 0 && (
                 <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
-                    <p className="text-white/50 text-lg mb-2">No starter packs found</p>
-                    <p className="text-white/40 text-sm">
+                    <p className="text-white/60 text-lg mb-2">No starter packs found</p>
+                    <p className="text-white/60 text-sm">
                         {tab === "community"
                             ? "No packs have been published yet. Check back later!"
                             : tab === "your"
@@ -341,7 +341,7 @@ function PackListContent() {
                                 {isFetchingNextPage ? "Loading..." : "Load More"}
                             </button>
                             {data?.pages[0]?.pagination && (
-                                <p className="text-xs text-white/40">
+                                <p className="text-xs text-white/60">
                                     Showing {packs.length} of {data.pages[0].pagination.totalCount} packs
                                 </p>
                             )}

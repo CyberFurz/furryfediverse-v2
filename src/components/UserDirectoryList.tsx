@@ -82,7 +82,7 @@ function DirectoryGrid() {
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="e.g. artist, #furryart, @username"
-          className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+          className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
         />
         <div className="mt-4 bg-surface border border-white/15 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
           <div>

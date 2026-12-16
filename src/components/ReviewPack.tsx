@@ -66,9 +66,9 @@ function ReviewAccountRow({ account }: { account: ReviewAccount }) {
       )}
       <div className="min-w-0 flex-1">
         <p className="text-white font-semibold text-sm truncate">{account.displayName || account.handle}</p>
-        <p className="text-white/50 text-xs truncate">{account.handle}</p>
+        <p className="text-white/60 text-xs truncate">{account.handle}</p>
       </div>
-      <div className="text-xs text-white/40 shrink-0 text-right min-w-[60px]">
+      <div className="text-xs text-white/60 shrink-0 text-right min-w-[60px]">
         {account.followersCount.toLocaleString()} followers
       </div>
       <div className="shrink-0 min-w-[100px] text-right">
@@ -187,7 +187,7 @@ export default function ReviewPack({ slug }: { slug: string }) {
     return (
       <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
         <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-        <p className="text-white/40 text-sm mb-6">{error}</p>
+        <p className="text-white/60 text-sm mb-6">{error}</p>
         <button
           onClick={() => fetchReview(1, false)}
           className="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-colors text-sm"
@@ -208,15 +208,15 @@ export default function ReviewPack({ slug }: { slug: string }) {
         <div className="grid grid-cols-3 gap-4">
           <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-white">{totalAccounts}</p>
-            <p className="text-xs text-white/50 mt-1">Total Accounts</p>
+            <p className="text-xs text-white/60 mt-1">Total Accounts</p>
           </div>
           <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-emerald-300">{discoverableCount}</p>
-            <p className="text-xs text-white/50 mt-1">Discoverable</p>
+            <p className="text-xs text-white/60 mt-1">Discoverable</p>
           </div>
           <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-amber-300">{hiddenCount}</p>
-            <p className="text-xs text-white/50 mt-1">Hidden</p>
+            <p className="text-xs text-white/60 mt-1">Hidden</p>
           </div>
         </div>
       )}
@@ -224,8 +224,8 @@ export default function ReviewPack({ slug }: { slug: string }) {
       {/* Empty state */}
       {!hasAccounts && (
         <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
-          <p className="text-white/50 text-lg mb-1">No accounts in this pack</p>
-          <p className="text-white/30 text-sm mb-6">Add some accounts before publishing</p>
+          <p className="text-white/60 text-lg mb-1">No accounts in this pack</p>
+          <p className="text-white/60 text-sm mb-6">Add some accounts before publishing</p>
           <a
             href={`/packs/${slug}/accounts`}
             className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline"
@@ -254,7 +254,7 @@ export default function ReviewPack({ slug }: { slug: string }) {
           >
             {loadingMore ? "Loading..." : "Load More"}
           </button>
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/60">
             Showing {accounts.length} of {totalAccounts} accounts
           </p>
         </div>

@@ -91,10 +91,10 @@ function AccountCard({ a }: { a: PackAccount }) {
                         <p className="text-white font-semibold text-sm truncate">{a.name}</p>
                         {bluesky && <BlueskyLabel />}
                     </div>
-                    <p className="text-white/50 text-xs truncate">{a.handle}</p>
+                    <p className="text-white/60 text-xs truncate">{a.handle}</p>
                 </div>
             </div>
-            {a.followers_count > 0 && <p className="text-xs text-white/50">{a.followers_count.toLocaleString()} followers</p>}
+            {a.followers_count > 0 && <p className="text-xs text-white/60">{a.followers_count.toLocaleString()} followers</p>}
             {a.following ? (
                 <span className="mt-3 inline-flex items-center gap-1.5 w-full justify-center py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium">
                     Following
@@ -334,7 +334,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
         return (
             <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-xl mb-2">Pack Not Found</p>
-                <p className="text-white/40 text-sm mb-6">This starter pack doesn't exist or has been removed.</p>
+                <p className="text-white/60 text-sm mb-6">This starter pack doesn't exist or has been removed.</p>
                 <a href="/packs" className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline">Browse Packs</a>
             </div>
         );
@@ -344,7 +344,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
         return (
             <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-                <p className="text-white/40 text-sm mb-6">{error}</p>
+                <p className="text-white/60 text-sm mb-6">{error}</p>
                 <button onClick={fetchPack} className="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-colors text-sm">Try Again</button>
             </div>
         );
@@ -471,7 +471,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                                             <li key={i}><span className="text-white/60">{e.error}</span> for <span className="text-white/80">{e.acct}</span></li>
                                         ))}
                                         {followResult.errors.length > 5 && (
-                                            <li className="text-white/40">...and {followResult.errors.length - 5} more</li>
+                                            <li className="text-white/60">...and {followResult.errors.length - 5} more</li>
                                         )}
                                     </ul>
                                 </details>
@@ -513,7 +513,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                                         : "Follow next 25 accounts"
                                 }
                             </button>
-                            <p className="text-white/40 text-xs">
+                            <p className="text-white/60 text-xs">
                                 Follows up to 25 accounts you don't already follow, one per minute.
                                 You can follow the rest one by one below, or{" "}
                                 <a href={`/api/packs/${slug}/follow?format=csv`} className="text-[#31dcb2] hover:underline" download>
@@ -540,7 +540,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                 <div>
                     <h2 className="text-lg font-semibold text-white mb-4">Accounts ({accountCount})</h2>
                     {pack.accounts.some((a) => !a.discoverable) && (
-                        <p className="text-white/40 text-xs mb-4 -mt-2">
+                        <p className="text-white/60 text-xs mb-4 -mt-2">
                             They may look incomplete here, but they will still work with the
                             follow and CSV import options.
                         </p>
