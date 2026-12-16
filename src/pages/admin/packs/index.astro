@@ -161,12 +161,12 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 						<button type="submit" class="bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-3 rounded-lg hover:bg-[#28c4a0] transition-colors">Search</button>
 					</form>
 					<div class="flex gap-2 flex-wrap">
-						<a href="/admin/packs" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">All</a>
-						<a href="/admin/packs?filter=draft" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'draft' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Draft</a>
-						<a href="/admin/packs?filter=pending" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'pending' ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Pending</a>
-						<a href="/admin/packs?filter=approved" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'approved' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Approved</a>
-						<a href="/admin/packs?filter=rejected" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'rejected' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Rejected</a>
-						<a href="/admin/packs?filter=deleted" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'deleted' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Deleted</a>
+						<a href="/admin/packs" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>All</a>
+						<a href="/admin/packs?filter=draft" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'draft' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Draft</a>
+						<a href="/admin/packs?filter=pending" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'pending' ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Pending</a>
+						<a href="/admin/packs?filter=approved" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'approved' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Approved</a>
+						<a href="/admin/packs?filter=rejected" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'rejected' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Rejected</a>
+						<a href="/admin/packs?filter=deleted" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'deleted' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Deleted</a>
 					</div>
 				</div>
 			</div>
@@ -188,7 +188,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 						{packs.map((pack) => {
 							const status = getStatus(pack);
 							return (
-								<tr class="border-b border-white/5 hover:bg-white/5 transition-colors {status === 'deleted' ? 'opacity-60' : ''}">
+								<tr class={`border-b border-white/5 hover:bg-white/5 transition-colors ${status === 'deleted' ? 'opacity-60' : ''}`}>
 									<td class="px-4 py-3">
 										<p class="text-white font-medium truncate max-w-[200px]" title={pack.title}>
 											{pack.title}
