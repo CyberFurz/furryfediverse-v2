@@ -46,16 +46,16 @@ interface FollowAllResult {
 function SkeletonShare() {
     return (
         <div className="space-y-6 animate-pulse">
-            <div className="aspect-[1200/630] bg-white/5 rounded-xl border border-white/10" />
+            <div className="aspect-[1200/630] bg-surface rounded-xl border border-white/10" />
             <div className="h-8 bg-white/10 rounded w-2/3" />
             <div className="h-4 bg-white/10 rounded w-1/3" />
             <div className="h-4 bg-white/10 rounded w-full" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[1, 2, 3, 4].map(i => <div key={i} className="h-20 bg-white/5 rounded-xl border border-white/10" />)}
+                {[1, 2, 3, 4].map(i => <div key={i} className="h-20 bg-surface rounded-xl border border-white/10" />)}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {Array.from({ length: 6 }).map((_, i) => (
-                    <div key={i} className="bg-white/5 rounded-xl p-4 border border-white/10 space-y-3">
+                    <div key={i} className="bg-surface rounded-xl p-4 border border-white/10 space-y-3">
                         <div className="flex items-center gap-3">
                             <div className="w-12 h-12 bg-white/10 rounded-full shrink-0" />
                             <div className="space-y-2 flex-1 min-w-0">
@@ -332,7 +332,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
     if (error === "not-found") {
         return (
-            <div className="text-center py-20 bg-white/5 rounded-xl border border-white/10">
+            <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-xl mb-2">Pack Not Found</p>
                 <p className="text-white/40 text-sm mb-6">This starter pack doesn't exist or has been removed.</p>
                 <a href="/packs" className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline">Browse Packs</a>
@@ -342,7 +342,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
     if (error) {
         return (
-            <div className="text-center py-20 bg-white/5 rounded-xl border border-white/10">
+            <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-lg mb-2">Something went wrong</p>
                 <p className="text-white/40 text-sm mb-6">{error}</p>
                 <button onClick={fetchPack} className="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-colors text-sm">Try Again</button>

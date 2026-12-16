@@ -210,7 +210,7 @@ export default function EditPack({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+      <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
         <div className="space-y-6 animate-pulse">
           <div className="h-4 bg-white/10 rounded w-1/4" />
           <div className="h-12 bg-white/5 rounded-lg" />
@@ -224,7 +224,7 @@ export default function EditPack({ slug }: { slug: string }) {
 
   if (fetchError) {
     return (
-      <div className="max-w-2xl mx-auto text-center py-20 bg-white/5 rounded-xl border border-white/10">
+      <div className="max-w-2xl mx-auto text-center py-20 bg-surface rounded-xl border border-white/10">
         <p className="text-white/60 text-lg mb-2">Something went wrong</p>
         <p className="text-white/40 text-sm mb-6">{fetchError}</p>
         <button
@@ -238,7 +238,7 @@ export default function EditPack({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+    <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
       {liveNotice && (
         <div className="mb-6 p-3 rounded-lg border bg-sky-500/10 border-sky-500/30 text-sky-100 text-sm">
           {liveNotice === "new"

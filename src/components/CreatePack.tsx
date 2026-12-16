@@ -72,7 +72,7 @@ export default function CreatePack() {
     };
 
     return (
-        <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+        <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Title */}
                 <div>

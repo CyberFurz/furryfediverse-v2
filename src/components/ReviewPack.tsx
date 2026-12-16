@@ -32,7 +32,7 @@ function ReviewSkeleton() {
     <div className="space-y-6 animate-pulse">
       <div className="grid grid-cols-3 gap-4">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-20 bg-white/5 rounded-xl border border-white/10 p-4">
+          <div key={i} className="h-20 bg-surface rounded-xl border border-white/10 p-4">
             <div className="h-6 bg-white/10 rounded w-1/3 mb-2" />
             <div className="h-4 bg-white/10 rounded w-1/2" />
           </div>
@@ -40,7 +40,7 @@ function ReviewSkeleton() {
       </div>
       <div className="h-12 bg-white/5 rounded-lg" />
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
+        <div key={i} className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-white/10">
           <div className="w-10 h-10 bg-white/10 rounded-full shrink-0" />
           <div className="flex-1 space-y-2">
             <div className="h-4 bg-white/10 rounded w-1/3" />
@@ -56,7 +56,7 @@ function ReviewSkeleton() {
 // --- Account row ---
 function ReviewAccountRow({ account }: { account: ReviewAccount }) {
   return (
-    <div className="flex items-center gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
+    <div className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-white/10">
       {account.avatar ? (
         <img src={account.avatar} alt="" className="w-10 h-10 rounded-full object-cover shrink-0 bg-white/10" loading="lazy" />
       ) : (
@@ -185,7 +185,7 @@ export default function ReviewPack({ slug }: { slug: string }) {
 
   if (error && accounts.length === 0) {
     return (
-      <div className="text-center py-20 bg-white/5 rounded-xl border border-white/10">
+      <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
         <p className="text-white/60 text-lg mb-2">Something went wrong</p>
         <p className="text-white/40 text-sm mb-6">{error}</p>
         <button
@@ -206,15 +206,15 @@ export default function ReviewPack({ slug }: { slug: string }) {
       {/* Stats bar */}
       {hasAccounts && (
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+          <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-white">{totalAccounts}</p>
             <p className="text-xs text-white/50 mt-1">Total Accounts</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+          <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-emerald-300">{discoverableCount}</p>
             <p className="text-xs text-white/50 mt-1">Discoverable</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+          <div className="bg-surface rounded-xl p-4 border border-white/10 text-center">
             <p className="text-2xl font-bold text-amber-300">{hiddenCount}</p>
             <p className="text-xs text-white/50 mt-1">Hidden</p>
           </div>
@@ -223,7 +223,7 @@ export default function ReviewPack({ slug }: { slug: string }) {
 
       {/* Empty state */}
       {!hasAccounts && (
-        <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+        <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
           <p className="text-white/50 text-lg mb-1">No accounts in this pack</p>
           <p className="text-white/30 text-sm mb-6">Add some accounts before publishing</p>
           <a

@@ -58,7 +58,7 @@ function SearchSkeleton() {
       <div className="h-12 bg-white/5 rounded-lg" />
       <div className="h-4 bg-white/10 rounded w-1/3" />
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
+        <div key={i} className="flex items-center gap-3 p-4 bg-surface rounded-xl border border-white/10">
           <div className="w-10 h-10 bg-white/10 rounded-full shrink-0" />
           <div className="flex-1 space-y-2">
             <div className="h-4 bg-white/10 rounded w-1/3" />
@@ -367,7 +367,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
   return (
     <div className="space-y-6">
       {/* Stats bar */}
-      <div className="bg-white/5 rounded-xl border border-white/10 p-4 md:p-6">
+      <div className="bg-surface rounded-xl border border-white/10 p-4 md:p-6">
         <div className="flex items-center justify-between mb-3">
           <span className="text-sm text-white/80 font-medium">{totalInPack} of {MAX} accounts used</span>
           <span className={`text-xs font-medium ${atLimit ? "text-amber-400" : "text-white/50"}`}>
@@ -414,7 +414,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
 
       {/* Empty initial */}
       {!loading && !searched && (
-        <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+        <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
           {emptyIcon}
           <p className="text-white/50 text-lg mb-1">Search for accounts to add...</p>
           <p className="text-white/30 text-sm">Type a fediverse handle or display name to find accounts</p>
@@ -426,7 +426,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
 
       {/* Empty results */}
       {!loading && searched && results.length === 0 && remoteAccounts.length === 0 && (
-        <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+        <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
           <p className="text-white/50 text-lg mb-1">No results</p>
           <p className="text-white/30 text-sm">Try a different search term or check the spelling</p>
         </div>

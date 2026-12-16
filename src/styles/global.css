@@ -10,25 +10,22 @@
     --color-popover: #12384b;
     --color-deep: #0d2b47;
     --color-scrim: #071c2e;
+    --color-art-tint: #1a466c;
     --color-ink: #0A2B49;
 }
 
-/* Site-wide background: art by @Withelias at meow.social,
-   credited in the footer and on /legal/attributions. Layered under a soft
-   dark scrim so foreground text and cards stay readable. */
+/* Site-wide background: art by @Withelias at meow.social, credited in the
+   footer and on /legal/attributions. Multiplying it with the tint keeps it in
+   the brand's blues and caps its brightness: even white sky ends up no lighter
+   than a mid dark blue, so text can sit on it. Keep bare text at white/60 or up;
+   anything fainter belongs on a solid card (bg-surface). */
 .site-bg {
-    background-color: var(--color-ground);
-    background-image: linear-gradient(color-mix(in srgb, var(--color-ground) 72%, transparent), color-mix(in srgb, var(--color-ground) 86%, transparent)), url("/images/art/withelias-bg.jpg");
+    background-color: var(--color-art-tint);
+    background-image: linear-gradient(color-mix(in srgb, var(--color-ground) 45%, transparent) 0 100%), url("/images/art/withelias-bg.jpg");
+    background-blend-mode: normal, multiply;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-}
-
-/* Pages sit on a solid column, so the art only shows in the side gutters. The
-   fill reaches a little past the content and is cut off at the edge of <main>.
-   Add "show-art" to <main> on pages that bring their own panel. */
-.site-bg main:not(.show-art) {
-    background: linear-gradient(var(--color-ground), var(--color-ground)) center / calc(100% + 3rem) calc(100% + 3rem) no-repeat content-box border-box;
 }
 
 /* Browser surfaces carry the design too: selection, caret, focus, scrollbar. */

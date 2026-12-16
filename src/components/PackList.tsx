@@ -53,7 +53,7 @@ async function fetchPacks({ queryKey, pageParam }: { queryKey: readonly [string,
 // --- Skeleton ---
 function SkeletonCard() {
     return (
-        <div className="bg-white/5 rounded-xl p-6 border border-white/10 animate-pulse">
+        <div className="bg-surface rounded-xl p-6 border border-white/10 animate-pulse">
             <div className="aspect-[2/1] bg-white/5 rounded-lg mb-4" />
             <div className="h-5 bg-white/10 rounded w-3/4 mb-3" />
             <div className="h-4 bg-white/10 rounded w-full mb-2" />
@@ -74,7 +74,7 @@ function PackCard({ pack, showHint = false, showStatus = false }: { pack: Pack; 
     return (
         <a
             href={`/packs/${pack.slug}`}
-            className="relative block bg-white/5 rounded-xl border border-white/10 no-underline hover:border-[#31dcb2]/40 transition-colors group"
+            className="relative block bg-surface rounded-xl border border-white/10 no-underline hover:border-[#31dcb2]/40 transition-colors group"
         >
             {pack.splashImage ? (
                 <div className="aspect-[2/1] relative overflow-hidden rounded-t-xl">
@@ -270,7 +270,7 @@ function PackListContent() {
 
             {/* Auth required */}
             {isAuthError && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Authentication Required</p>
                     <p className="text-white/40 text-sm mb-4">Please log in to see your starter packs</p>
                     <a
@@ -293,7 +293,7 @@ function PackListContent() {
 
             {/* Error (non-auth) */}
             {isError && !isAuthError && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Something went wrong</p>
                     <p className="text-white/40 text-sm mb-4">
                         {error instanceof Error ? error.message : "Failed to load packs"}
@@ -309,7 +309,7 @@ function PackListContent() {
 
             {/* Empty */}
             {!isLoading && !isError && packs.length === 0 && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/50 text-lg mb-2">No starter packs found</p>
                     <p className="text-white/40 text-sm">
                         {tab === "community"
