@@ -83,7 +83,7 @@ const typeExplainers: Record<string, { title: string; body: string; url?: string
 function TypeExplainer({ type }: { type: string }) {
     const info = typeExplainers[type] ?? typeExplainers.all;
     return (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#31dcb2]/40 bg-[#0D3559] p-4 shadow-lg">
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#31dcb2]/40 bg-surface p-4 shadow-lg">
             <img src="/emojis/neofox/neofox_notice.png" alt="!" className="mt-0.5 h-6 w-6 shrink-0" loading="lazy" />
             <div className="min-w-0">
                 <h2 className="text-sm font-bold text-white">{info.title}</h2>
@@ -143,7 +143,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
     return (
         <div
             onClick={handleCardClick}
-            className="rounded-md bg-[#0D3559] border border-white/10 hover:border-[#31dcb2]/50 transition-colors overflow-hidden flex flex-col sm:flex-row cursor-pointer group"
+            className="rounded-md bg-surface border border-white/10 hover:border-[#31dcb2]/50 transition-colors overflow-hidden flex flex-col sm:flex-row cursor-pointer group"
         >
             {instance.thumbnailPath || instance.thumbnail ? (
                 <div className="w-full sm:w-80 shrink-0 aspect-40/21 relative overflow-hidden">
@@ -155,7 +155,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
                     />
                 </div>
             ) : (
-                <div className="w-full sm:w-80 shrink-0 aspect-40/21 bg-linear-to-br from-[#1a4a70] to-[#0D3559] flex items-center justify-center">
+                <div className="w-full sm:w-80 shrink-0 aspect-40/21 bg-linear-to-br from-surface-high to-surface flex items-center justify-center">
                     <svg className="w-16 h-16 text-white/10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
@@ -208,7 +208,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
 
 function SkeletonCard() {
     return (
-        <div className="rounded-md bg-[#0D3559] border border-white/10 animate-pulse overflow-hidden flex flex-col sm:flex-row">
+        <div className="rounded-md bg-surface border border-white/10 animate-pulse overflow-hidden flex flex-col sm:flex-row">
             <div className="w-full sm:w-80 shrink-0 aspect-40/21 bg-white/5" />
             <div className="flex-1 min-w-0 p-4 space-y-3">
                 <div className="h-6 bg-white/10 rounded w-48" />
@@ -321,11 +321,11 @@ function InstanceListContent() {
                             onChange={handleTypeChange}
                             className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors appearance-none"
                         >
-                            <option value="all" className="bg-[#0A2B49]">All Types</option>
-                            <option value="mastodon" className="bg-[#0A2B49]">Mastodon</option>
-                            <option value="misskey" className="bg-[#0A2B49]">Misskey Compatible</option>
-                            <option value="funkwhale" className="bg-[#0A2B49]">Funkwhale</option>
-                            <option value="pixelfed" className="bg-[#0A2B49]">Pixelfed</option>
+                            <option value="all" className="bg-ground">All Types</option>
+                            <option value="mastodon" className="bg-ground">Mastodon</option>
+                            <option value="misskey" className="bg-ground">Misskey Compatible</option>
+                            <option value="funkwhale" className="bg-ground">Funkwhale</option>
+                            <option value="pixelfed" className="bg-ground">Pixelfed</option>
                         </select>
                     </div>
                     <div>
@@ -338,8 +338,8 @@ function InstanceListContent() {
                             onChange={handleRegChange}
                             className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors appearance-none"
                         >
-                            <option value="all" className="bg-[#0A2B49]">All</option>
-                            <option value="open" className="bg-[#0A2B49]">Open Registration</option>
+                            <option value="all" className="bg-ground">All</option>
+                            <option value="open" className="bg-ground">Open Registration</option>
                         </select>
                     </div>
                 </div>

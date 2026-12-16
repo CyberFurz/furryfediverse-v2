@@ -97,10 +97,10 @@ export default function HandleHint({
 			</span>
 			<span
 				role="tooltip"
-				className={`${panelVisibility} relative mt-3 mb-3 rounded-lg border border-[#31dcb2]/40 bg-[#12384b] p-3 text-left lg:absolute lg:right-full lg:top-1/2 lg:z-30 lg:my-0 lg:mr-3 lg:w-56 lg:-translate-y-1/2 lg:shadow-xl`}
+				className={`${panelVisibility} relative mt-3 mb-3 rounded-lg border border-[#31dcb2]/40 bg-popover p-3 text-left lg:absolute lg:right-full lg:top-1/2 lg:z-30 lg:my-0 lg:mr-3 lg:w-56 lg:-translate-y-1/2 lg:shadow-xl`}
 			>
-				<span className="absolute -top-1.5 left-6 h-3 w-3 rotate-45 border-l border-t border-[#31dcb2]/40 bg-[#12384b] lg:hidden" />
-				<span className="absolute -right-1.5 top-1/2 hidden h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-[#31dcb2]/40 bg-[#12384b] lg:block" />
+				<span className="absolute -top-1.5 left-6 h-3 w-3 rotate-45 border-l border-t border-[#31dcb2]/40 bg-popover lg:hidden" />
+				<span className="absolute -right-1.5 top-1/2 hidden h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-[#31dcb2]/40 bg-popover lg:block" />
 				<span className="block text-sm font-bold text-[#31dcb2]">
 					This is a fediverse handle
 				</span>

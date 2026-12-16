@@ -233,15 +233,15 @@ function PackListContent() {
                         onChange={(e) => setSort(e.target.value)}
                         className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors appearance-none"
                     >
-                        <option value="latest" className="bg-[#0A2B49]">Latest</option>
-                        <option value="oldest" className="bg-[#0A2B49]">Oldest</option>
+                        <option value="latest" className="bg-ground">Latest</option>
+                        <option value="oldest" className="bg-ground">Oldest</option>
                     </select>
                 </div>
             </div>
 
             {/* Username input for containing tab */}
             {tab === "containing" && (
-                <div className="mb-6 p-4 bg-[#0D3559] border border-white/15 rounded-xl">
+                <div className="mb-6 p-4 bg-surface border border-white/15 rounded-xl">
                     <label htmlFor="pack-username" className="block text-sm font-medium text-white/80 mb-2">
                         Find packs that include a fediverse profile
                     </label>

@@ -66,7 +66,7 @@ export default function CardHint({
 
 	return (
 		<span
-			className={`relative mx-4 mb-4 block rounded-lg border border-[#31dcb2]/40 bg-[#12384b] p-3 text-left xl:absolute xl:top-1/2 xl:z-30 xl:m-0 xl:w-56 xl:-translate-y-1/2 xl:shadow-xl ${sideClasses}`}
+			className={`relative mx-4 mb-4 block rounded-lg border border-[#31dcb2]/40 bg-popover p-3 text-left xl:absolute xl:top-1/2 xl:z-30 xl:m-0 xl:w-56 xl:-translate-y-1/2 xl:shadow-xl ${sideClasses}`}
 			onMouseEnter={handleEnter}
 			onMouseLeave={handleLeave}
 			onClick={(e) => {
@@ -75,7 +75,7 @@ export default function CardHint({
 			}}
 		>
 			<span
-				className={`absolute top-1/2 hidden h-3 w-3 -translate-y-1/2 rotate-45 border-[#31dcb2]/40 bg-[#12384b] xl:block ${
+				className={`absolute top-1/2 hidden h-3 w-3 -translate-y-1/2 rotate-45 border-[#31dcb2]/40 bg-popover xl:block ${
 					side === "left" ? "-right-1.5 border-r border-t" : "-left-1.5 border-b border-l"
 				}`}
 			/>

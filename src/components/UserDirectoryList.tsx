@@ -84,7 +84,7 @@ function DirectoryGrid() {
           placeholder="e.g. artist, #furryart, @username"
           className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
         />
-        <div className="mt-4 bg-[#0D3559] border border-white/15 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+        <div className="mt-4 bg-surface border border-white/15 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
           <div>
             <p className="text-white font-medium text-sm">Content Filter</p>
             <p className="text-white/60 text-xs">Hide profiles marked as primarily NSFW</p>
@@ -117,11 +117,11 @@ function DirectoryGrid() {
               href={p.profileUrl || `https://${p.instanceDomain}/@${p.acct}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative bg-[#0D3559] border border-white/10 rounded-xl no-underline hover:border-[#31dcb2]/60 transition-colors"
+              className="relative bg-surface border border-white/10 rounded-xl no-underline hover:border-[#31dcb2]/60 transition-colors"
             >
-              <div className="h-28 bg-[#17496a] relative rounded-t-xl">
+              <div className="h-28 bg-surface-band relative rounded-t-xl">
                 {p.headerUrl ? <img src={p.headerUrl} className="w-full h-full object-cover rounded-t-xl" alt="" /> : null}
-                <div className="absolute -bottom-8 left-4 w-16 h-16 rounded-full bg-[#12384b] border-3 border-[#0D3559] overflow-hidden">
+                <div className="absolute -bottom-8 left-4 w-16 h-16 rounded-full bg-popover border-3 border-surface overflow-hidden">
                   {p.avatarUrl ? <img src={p.avatarUrl} className="w-full h-full object-cover" alt={p.displayName || p.username} /> : <div className="w-full h-full flex items-center justify-center text-white font-bold">{(p.displayName || p.username).charAt(0).toUpperCase()}</div>}
                 </div>
               </div>

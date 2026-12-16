@@ -1,12 +1,24 @@
 @import "tailwindcss";
 @import "../public/fontawesome-free/css/all.min.css";
 
+/* Dark blue family. Change the look here, not in the components. */
+@theme {
+    --color-ground: #0A2B49;
+    --color-surface: #0D3559;
+    --color-surface-high: #1a4a70;
+    --color-surface-band: #17496a;
+    --color-popover: #12384b;
+    --color-deep: #0d2b47;
+    --color-scrim: #071c2e;
+    --color-ink: #0A2B49;
+}
+
 /* Site-wide background: art by @Withelias at meow.social,
    credited in the footer and on /legal/attributions. Layered under a soft
    dark scrim so foreground text and cards stay readable. */
 .site-bg {
-    background-color: #0A2B49;
-    background-image: linear-gradient(rgba(10, 43, 73, 0.72), rgba(10, 43, 73, 0.86)), url("/images/art/withelias-bg.jpg");
+    background-color: var(--color-ground);
+    background-image: linear-gradient(color-mix(in srgb, var(--color-ground) 72%, transparent), color-mix(in srgb, var(--color-ground) 86%, transparent)), url("/images/art/withelias-bg.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -16,31 +28,18 @@
    fill reaches a little past the content and is cut off at the edge of <main>.
    Add "show-art" to <main> on pages that bring their own panel. */
 .site-bg main:not(.show-art) {
-    background: linear-gradient(#0A2B49, #0A2B49) center / calc(100% + 3rem) calc(100% + 3rem) no-repeat content-box border-box;
-}
-
-/* Weasyl-flat surface language in the site's own palette: matte fills,
-   sharp corners, structural rules, no glass or glow. */
-.panel {
-    background-color: #0d2b47;
-}
-.section-label {
-    color: #31dcb2;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.72rem;
-    font-weight: 700;
+    background: linear-gradient(var(--color-ground), var(--color-ground)) center / calc(100% + 3rem) calc(100% + 3rem) no-repeat content-box border-box;
 }
 
 /* Browser surfaces carry the design too: selection, caret, focus, scrollbar. */
 ::selection {
     background: #31dcb2;
-    color: #0A2B49;
+    color: var(--color-ground);
 }
 :focus-visible {
     outline: 2px solid #31dcb2;
     outline-offset: 2px;
 }
 html {
-    scrollbar-color: #31dcb2 #0A2B49;
+    scrollbar-color: #31dcb2 var(--color-ground);
 }

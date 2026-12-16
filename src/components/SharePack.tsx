@@ -133,7 +133,7 @@ function AdminDropdown({ slug, published, publishing, onTogglePublish, deleting,
                 <FontAwesomeIcon icon={faEllipsisVertical} className="w-5 h-5" />
             </button>
             {open && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-[#0D3559] border border-white/15 rounded-xl shadow-xl z-50 py-1">
+                <div className="absolute right-0 top-full mt-2 w-56 bg-surface border border-white/15 rounded-xl shadow-xl z-50 py-1">
                     <a href={`/packs/${slug}/edit`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Edit Pack</a>
                     <a href={`/packs/${slug}/accounts`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Manage Accounts</a>
                     <a href={`/packs/${slug}/review`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Review</a>
@@ -379,7 +379,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                     ) : (
                         <div className="w-full h-full bg-linear-to-br from-pink-500 to-purple-600" />
                     )}
-                    <div className="absolute inset-0 bg-linear-to-t from-[#0A2B49] via-[#0A2B49]/60 via-35% to-transparent to-70%" />
+                    <div className="absolute inset-0 bg-linear-to-t from-ground via-ground/60 via-35% to-transparent to-70%" />
                 </div>
 
             {/* Header */}
