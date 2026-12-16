@@ -11,7 +11,7 @@ import {
 } from "../../../../../lib/social/remote-accounts";
 import { getOptedOutHandles, isOptedOut, packAccountHandle } from "../../../../../lib/packs/opt-out";
 import { getEditablePack, getOwnerView } from "../../../../../lib/packs/revisions";
-import { normalizeHandle, isValidHandle, toBridgedBlueskyHandle, MAX_HANDLE_LENGTH } from "../../../../../lib/social/handles";
+import { canonicalHandle, normalizeHandle, isValidHandle, toBridgedBlueskyHandle, MAX_HANDLE_LENGTH } from "../../../../../lib/social/handles";
 
 export const GET: APIRoute = async ({ url, locals }) => {
     const { user, error: authError } = requireUser(locals);
@@ -94,9 +94,9 @@ export const GET: APIRoute = async ({ url, locals }) => {
             else remoteAccounts.push(...(await searchRemoteAccounts(q, user.id)));
         }
 
-        const handleSet = new Set(handleAccounts.map((h) => h.handle));
+        const handleSet = new Set(handleAccounts.map((h) => canonicalHandle(normalizeHandle(h.handle ?? ""))));
         for (const ra of remoteAccounts) {
-            ra.inStarterPack = handleSet.has(ra.handle);
+            ra.inStarterPack = handleSet.has(canonicalHandle(normalizeHandle(ra.handle)));
         }
 
         // Annotate profiles with inStarterPack
@@ -215,7 +215,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
         }
 
         // Normalize and validate a handle-based account. Accepts
-        // "@user@domain" or "user@domain"; stored without the leading @.
+        // "@user@domain" or "user@domain"; stored lowercase without the leading @.
         let normalizedHandle: string | null = null;
         if (handle !== undefined && handle !== null) {
             if (typeof handle !== "string") {
@@ -224,7 +224,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
                     { status: 400, headers: { "Content-Type": "application/json" } }
                 );
             }
-            normalizedHandle = normalizeHandle(handle);
+            normalizedHandle = canonicalHandle(normalizeHandle(handle));
             if (!isValidHandle(normalizedHandle)) {
                 return new Response(
                     JSON.stringify({ error: "Handle must be in the form user@domain" }),

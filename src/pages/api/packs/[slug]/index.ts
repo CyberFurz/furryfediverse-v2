@@ -5,7 +5,7 @@ import { prisma } from "../../../../lib/prisma";
 import { requireUser, slugFrom, isAdmin, validatePackTextField } from "../../../../lib/api-helpers";
 import { createMegalodonClient, type PlatformKey } from "../../../../lib/social/providers";
 import { fetchFollowingHandles } from "../../../../lib/social/following";
-import { buildHandle, canonicalHandle } from "../../../../lib/social/handles";
+import { buildHandle, canonicalHandle, normalizeHandle } from "../../../../lib/social/handles";
 import { discardRevision, getEditablePack, latestRevisionRejection } from "../../../../lib/packs/revisions";
 
 const SITE_URL = process.env.SITE_URL || "https://furryfediverse.org";
@@ -173,7 +173,9 @@ function buildJsonBody(
             if (spa.linkedProfile) {
                 return {
                     name: spa.linkedProfile.displayName || spa.linkedProfile.acct || "",
-                    handle: spa.linkedProfile.acct ? `@${spa.linkedProfile.acct}` : "",
+                    handle: spa.linkedProfile.acct
+                        ? `@${buildHandle(spa.linkedProfile.acct, spa.linkedProfile.instanceDomain)}`
+                        : "",
                     url: spa.linkedProfile.profileUrl || "",
                     avatar: spa.linkedProfile.avatarUrl || "",
                     followers_count: spa.linkedProfile.followersCount || 0,
@@ -184,7 +186,7 @@ function buildJsonBody(
             }
             return {
                 name: spa.displayName || spa.handle || "",
-                handle: spa.handle || "",
+                handle: spa.handle ? `@${normalizeHandle(spa.handle)}` : "",
                 url: spa.profileUrl || "",
                 avatar: spa.avatarUrl || "",
                 followers_count: 0,

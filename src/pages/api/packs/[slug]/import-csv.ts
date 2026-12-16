@@ -10,6 +10,7 @@ import {
 } from "@/lib/packs/splash-image";
 import { getEditablePack } from "@/lib/packs/revisions";
 import { getOptedOutHandles, packAccountHandle } from "@/lib/packs/opt-out";
+import { isValidHandle } from "@/lib/social/handles";
 
 /** Supported import file types. */
 type FileType = "csv" | "json";
@@ -233,6 +234,8 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
             handles = parseCsvHandles(lines);
         }
 
+        handles = [...new Set(handles)].filter(isValidHandle);
+
         if (handles.length === 0) {
             const label = fileType === "csv" ? "CSV" : "import file";
             return new Response(
@@ -309,7 +312,7 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
 
         // Filter out handles already present in the pack
         const newUnmatchedHandles = unmatchedHandles.filter(
-            (h) => !existingHandleSet.has(`@${h}`),
+            (h) => !existingHandleSet.has(h),
         );
         const handlesToAdd = newUnmatchedHandles.slice(0, remainingSlots);
 
@@ -327,7 +330,7 @@ export const POST: APIRoute = async ({ request, locals, params }) => {
             })),
             ...handlesToAdd.map((h) => ({
                 starterPackId: target.id,
-                handle: `@${h}`,
+                handle: h,
                 createdById: user.id,
             })),
         ];
