@@ -94,7 +94,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
                 addedAt: a.createdAt,
                 linkedProfileId: a.linkedProfileId,
                 avatar: (profile ? profile.avatarUrl : a.avatarUrl) ?? "",
-                displayName: (profile ? profile.displayName : a.displayName) ?? "",
+                displayName: (profile ? profile.displayName : a.displayName) || handle.split("@")[1] || "",
                 handle,
                 followersCount: profile?.followersCount ?? 0,
                 discoverable: profile ? profile.isActive : true,

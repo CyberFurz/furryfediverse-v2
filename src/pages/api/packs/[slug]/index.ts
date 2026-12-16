@@ -185,7 +185,7 @@ function buildJsonBody(
                 };
             }
             return {
-                name: spa.displayName || spa.handle || "",
+                name: spa.displayName || normalizeHandle(spa.handle ?? "").split("@")[0],
                 handle: spa.handle ? `@${normalizeHandle(spa.handle)}` : "",
                 url: spa.profileUrl || "",
                 avatar: spa.avatarUrl || "",
