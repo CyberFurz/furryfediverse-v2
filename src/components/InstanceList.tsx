@@ -183,9 +183,9 @@ function InstanceCard({ instance }: { instance: Instance }) {
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{instance.description}</p>
                 )}
                 <div className="flex gap-4 text-xs text-white/50 flex-wrap mb-3">
-                    <span className="inline-flex items-center gap-1.5"><img src={emoji.users} alt="" className="w-4 h-4" loading="lazy" /> {instance.userCount?.toLocaleString() || 0} users</span>
-                    {instance.country && <span className="inline-flex items-center gap-1.5"><img src={emoji.country} alt="" className="w-4 h-4" loading="lazy" />{instance.country}</span>}
-                    {instance.primaryLanguage && <span className="inline-flex items-center gap-1.5"><img src={emoji.language} alt="" className="w-4 h-4" loading="lazy" />{instance.primaryLanguage}</span>}
+                    <span className="inline-flex items-center gap-1.5"><img src={emoji.users} alt="" className="w-6 h-6" loading="lazy" /> {instance.userCount?.toLocaleString() || 0} users</span>
+                    {instance.country && <span className="inline-flex items-center gap-1.5"><img src={emoji.country} alt="" className="w-6 h-6" loading="lazy" />{instance.country}</span>}
+                    {instance.primaryLanguage && <span className="inline-flex items-center gap-1.5"><img src={emoji.language} alt="" className="w-6 h-6" loading="lazy" />{instance.primaryLanguage}</span>}
                 </div>
                 {instance.donationLink && (
                     <div className="pt-3 border-t border-white/10">
@@ -196,7 +196,7 @@ function InstanceCard({ instance }: { instance: Instance }) {
                             onClick={(e) => e.stopPropagation()}
                             className="text-xs text-[#31dcb2] hover:underline flex items-center gap-1"
                         >
-                            <img src={emoji.heart} alt="" className="w-4 h-4" loading="lazy" />
+                            <img src={emoji.heart} alt="" className="w-6 h-6" loading="lazy" />
                             Support this instance
                         </a>
                     </div>
@@ -325,7 +325,7 @@ function InstanceListContent() {
                             <option value="mastodon" className="bg-[#0A2B49]">Mastodon</option>
                             <option value="misskey" className="bg-[#0A2B49]">Misskey Compatible</option>
                             <option value="funkwhale" className="bg-[#0A2B49]">Funkwhale</option>
-                            <option value="pixelfed" className="bg-#0A2B49]">Pixelfed</option>"
+                            <option value="pixelfed" className="bg-[#0A2B49]">Pixelfed</option>
                         </select>
                     </div>
                     <div>
