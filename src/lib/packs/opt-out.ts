@@ -193,7 +193,7 @@ export async function removeHandleFromAllPacks(handle: string): Promise<number> 
 	if (!parsed) return 0;
 	const ci = "insensitive" as const;
 
-	const rows = await prisma.starterPackAccount.findMany({
+	const candidates = await prisma.starterPackAccount.findMany({
 		where: {
 			OR: [
 				{ handle: { equals: handle, mode: ci } },
@@ -207,8 +207,17 @@ export async function removeHandleFromAllPacks(handle: string): Promise<number> 
 				},
 			],
 		},
-		select: { id: true, starterPackId: true },
+		select: {
+			id: true,
+			starterPackId: true,
+			handle: true,
+			linkedProfile: { select: { acct: true, instanceDomain: true } },
+		},
 	});
+	// Prisma compiles the filters above to ILIKE without escaping, so "_" in a
+	// handle matches any character. Keep only the exact account.
+	const exact = canonicalOptOutHandle(handle);
+	const rows = candidates.filter((r) => packAccountHandle(r) === exact);
 	if (rows.length === 0) return 0;
 
 	const packIds = [...new Set(rows.map((r) => r.starterPackId))];
