@@ -13,6 +13,10 @@ export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
 
+  // Astro 7 defaults to JSX whitespace rules, which drop the space between
+  // text and a link on the next line ("by" + "Withelias"). Keep those spaces.
+  compressHTML: true,
+
   vite: {
     plugins: [tailwindcss()],
     resolve: {

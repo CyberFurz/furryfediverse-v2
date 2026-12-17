@@ -2,10 +2,15 @@ export const prerender = false;
 
 import type { APIRoute } from "astro";
 import { prisma } from "../../../lib/prisma";
+import { normalizeHandle, parseHandle } from "../../../lib/social/handles";
 
 export const GET: APIRoute = async ({ url }) => {
   try {
     const search = (url.searchParams.get("search") || "").trim();
+
+    // Cards show "@name@server", so accept that form (and "@name") in search.
+    const handle = normalizeHandle(search);
+    const fullHandle = parseHandle(handle);
 
     const profiles = await prisma.linkedProfile.findMany({
       where: {
@@ -13,8 +18,16 @@ export const GET: APIRoute = async ({ url }) => {
         OR: search
           ? [
               { displayName: { contains: search, mode: "insensitive" } },
-              { username: { contains: search, mode: "insensitive" } },
-              { acct: { contains: search, mode: "insensitive" } },
+              { username: { contains: handle, mode: "insensitive" } },
+              { acct: { contains: handle, mode: "insensitive" } },
+              ...(fullHandle
+                ? [
+                    {
+                      username: { equals: fullHandle.username, mode: "insensitive" as const },
+                      instanceDomain: { startsWith: fullHandle.domain, mode: "insensitive" as const },
+                    },
+                  ]
+                : []),
               { bio: { contains: search, mode: "insensitive" } },
               {
                 hashtags: {
