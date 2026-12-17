@@ -5,8 +5,8 @@ import { prisma } from "../../../../lib/prisma";
 import { requireUser, slugFrom, isAdmin, validatePackTextField } from "../../../../lib/api-helpers";
 import { createMegalodonClient, type PlatformKey } from "../../../../lib/social/providers";
 import { fetchFollowingHandles } from "../../../../lib/social/following";
-import { buildHandle, canonicalHandle } from "../../../../lib/social/handles";
-import { discardRevision, getEditablePack, latestRevisionRejection } from "../../../../lib/packs/revisions";
+import { buildHandle, canonicalHandle, normalizeHandle } from "../../../../lib/social/handles";
+import { discardRevision, getEditablePack, isLivePack, latestRevisionRejection } from "../../../../lib/packs/revisions";
 
 const SITE_URL = process.env.SITE_URL || "https://furryfediverse.org";
 
@@ -173,7 +173,9 @@ function buildJsonBody(
             if (spa.linkedProfile) {
                 return {
                     name: spa.linkedProfile.displayName || spa.linkedProfile.acct || "",
-                    handle: spa.linkedProfile.acct ? `@${spa.linkedProfile.acct}` : "",
+                    handle: spa.linkedProfile.acct
+                        ? `@${buildHandle(spa.linkedProfile.acct, spa.linkedProfile.instanceDomain)}`
+                        : "",
                     url: spa.linkedProfile.profileUrl || "",
                     avatar: spa.linkedProfile.avatarUrl || "",
                     followers_count: spa.linkedProfile.followersCount || 0,
@@ -183,8 +185,8 @@ function buildJsonBody(
                 };
             }
             return {
-                name: spa.displayName || spa.handle || "",
-                handle: spa.handle || "",
+                name: spa.displayName || normalizeHandle(spa.handle ?? "").split("@")[0],
+                handle: spa.handle ? `@${normalizeHandle(spa.handle)}` : "",
                 url: spa.profileUrl || "",
                 avatar: spa.avatarUrl || "",
                 followers_count: 0,
@@ -220,10 +222,10 @@ export const GET: APIRoute = async ({ url, request, locals }) => {
             );
         }
 
-        // Unreviewed packs (draft/pending/rejected) must not be publicly
-        // viewable, even with a leaked slug. Only the owner or an admin
-        // may see them before approval.
-        if (pack.status !== "approved") {
+        // Packs that are not live (draft/pending/rejected/unpublished) must
+        // not be publicly viewable, even with a leaked slug. Only the owner
+        // or an admin may see them.
+        if (!isLivePack(pack)) {
             const viewer = locals?.user ?? null;
             const isOwner = viewer ? viewer.id === pack.createdById : false;
             if (!isOwner && !(viewer && isAdmin(viewer))) {

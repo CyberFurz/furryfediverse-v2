@@ -15,16 +15,18 @@ interface SearchResult {
   inStarterPack: boolean;
 }
 
-interface HandleAccount {
+interface PackAccount {
   id: string;
+  linkedProfileId: string | null;
   handle: string;
   displayName?: string | null;
   avatarUrl?: string | null;
+  profileUrl?: string | null;
 }
 
 interface SearchResponse {
   accounts: SearchResult[];
-  handleAccounts: HandleAccount[];
+  packAccounts: PackAccount[];
   remoteAccounts: RemoteAccount[];
   totalCount: number;
   page: number;
@@ -176,7 +178,7 @@ function AccountRow({ a, toggling, status, onToggle }: {
       <RowAvatar src={a.avatar} name={a.displayName} bluesky={bluesky} />
       <div className="min-w-0 flex-1">
         <RowName name={a.displayName || a.handle} bluesky={bluesky} />
-        <p className="text-white/50 text-xs truncate">{a.handle}</p>
+        <p className="text-white/50 text-xs truncate">@{a.handle}</p>
       </div>
       <div className="text-xs text-white/40 shrink-0 text-right min-w-[60px]">{a.followersCount.toLocaleString()} followers</div>
       <div className="shrink-0 flex items-center gap-2 min-w-[90px] justify-end">
@@ -213,13 +215,14 @@ export default function PackAccounts({ slug }: { slug: string }) {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searched, setSearched] = useState(false);
-  const [handleAccounts, setHandleAccounts] = useState<HandleAccount[]>([]);
+  const [packAccounts, setPackAccounts] = useState<PackAccount[]>([]);
   const [remoteAccounts, setRemoteAccounts] = useState<RemoteAccount[]>([]);
   const [toggling, setToggling] = useState<Record<string, boolean>>({});
   const [editingLive, setEditingLive] = useState(false);
   const [statuses, setStatuses] = useState<Record<string, "added" | "removed">>({});
   const [scopeStatus, setScopeStatus] = useState<RemoteLookupScopeStatus | null | undefined>(undefined);
   const [notice, setNotice] = useState<string | null>(null);
+  const [lastRemoved, setLastRemoved] = useState<PackAccount | null>(null);
 
   // Result of returning from a re-authorization redirect
   useEffect(() => {
@@ -233,7 +236,23 @@ export default function PackAccounts({ slug }: { slug: string }) {
     }
   }, []);
 
-  // Fetch actual pack count and handle accounts on mount
+  // Result of the CSV import that ran when the pack was created
+  useEffect(() => {
+    const key = `pack-import:${slug}`;
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return;
+      sessionStorage.removeItem(key);
+      const d = JSON.parse(raw);
+      if (d.error) { setError(`Your pack was created, but the import failed: ${d.error}`); return; }
+      const parts = [`Imported ${d.imported} account${d.imported !== 1 ? "s" : ""}.`];
+      if (d.overLimit > 0) parts.push(`${d.overLimit} more didn't fit, because a pack holds up to ${MAX}.`);
+      if (d.optedOut > 0) parts.push(`${d.optedOut} left out because they opted out of starter packs.`);
+      setNotice(parts.join(" "));
+    } catch { /* storage unavailable */ }
+  }, [slug]);
+
+  // Fetch actual pack count and accounts on mount
   const refreshPackData = useCallback(async () => {
     try {
       const [packRes, acctsRes] = await Promise.all([
@@ -244,7 +263,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
       if (packData.numAccounts !== undefined) setTotalInPack(packData.numAccounts);
       setEditingLive(!!packData.revision || (packData.status === "approved" && !!packData.published_at));
       const acctsData = await acctsRes.json();
-      setHandleAccounts(acctsData.handleAccounts || []);
+      setPackAccounts(acctsData.packAccounts || []);
       if ("scopeStatus" in acctsData) setScopeStatus(acctsData.scopeStatus);
     } catch { /* ignore */ }
   }, [slug]);
@@ -257,7 +276,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
   }, [query]);
 
   const doSearch = useCallback(async (q: string, pg: number, append: boolean) => {
-    if (!q.trim()) { setResults([]); setSearched(false); return; }
+    if (!q.trim()) { setResults([]); setRemoteAccounts([]); setSearched(false); return; }
     const setLoad = append ? setLoadingMore : setLoading;
     setLoad(true); setError(null); setSearched(true);
     try {
@@ -265,8 +284,14 @@ export default function PackAccounts({ slug }: { slug: string }) {
       const res = await fetch(`/api/packs/${slug}/accounts?${sp}`);
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to search accounts");
       const d: SearchResponse = await res.json();
-      setResults(d.accounts || []);
-      setHandleAccounts(d.handleAccounts || []);
+      const found = d.accounts || [];
+      setResults((prev) => {
+        if (!append) return found;
+        const seen = new Set(prev.map((r) => r.linkedProfileId));
+        return [...prev, ...found.filter((r) => !seen.has(r.linkedProfileId))];
+      });
+      // Not paginated: the server returns these in full with every page.
+      setPackAccounts(d.packAccounts || []);
       setRemoteAccounts(d.remoteAccounts || []);
       if ("scopeStatus" in d) setScopeStatus(d.scopeStatus);
       setTotalCount(d.totalCount);
@@ -303,12 +328,13 @@ export default function PackAccounts({ slug }: { slug: string }) {
       const action = d.inStarterPack ? "added" : "removed";
       setStatuses((p) => ({ ...p, [acct.linkedProfileId]: action }));
       setTimeout(() => setStatuses((p) => { const n = { ...p }; delete n[acct.linkedProfileId]; return n; }), 2000);
+      refreshPackData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally { setToggling((p) => ({ ...p, [acct.linkedProfileId]: false })); }
-  }, [slug, toggling, totalInPack]);
+  }, [slug, toggling, totalInPack, refreshPackData]);
 
-  const handleRemoveHandle = useCallback(async (acct: HandleAccount) => {
+  const handleRemove = useCallback(async (acct: PackAccount) => {
     const h = acct.handle;
     if (toggling[h]) return;
     setToggling((p) => ({ ...p, [h]: true }));
@@ -316,11 +342,12 @@ export default function PackAccounts({ slug }: { slug: string }) {
     try {
       const res = await fetch(`/api/packs/${slug}/accounts`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ handle: h }),
+        body: JSON.stringify(acct.linkedProfileId ? { linkedProfileId: acct.linkedProfileId } : { handle: h }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to remove account");
       const d = await res.json();
-      setHandleAccounts((prev) => prev.filter((a) => a.handle !== h));
+      setPackAccounts((prev) => prev.filter((a) => a.handle !== h));
+      setLastRemoved(acct);
       if (d.numAccounts !== undefined) {
         setTotalInPack(d.numAccounts);
       } else {
@@ -330,6 +357,30 @@ export default function PackAccounts({ slug }: { slug: string }) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally { setToggling((p) => ({ ...p, [h]: false })); }
   }, [slug, toggling]);
+
+  // Removing saves right away, so offer a way back for a little while.
+  useEffect(() => {
+    if (!lastRemoved) return;
+    const t = setTimeout(() => setLastRemoved(null), 10000);
+    return () => clearTimeout(t);
+  }, [lastRemoved]);
+
+  const handleUndoRemove = useCallback(async (acct: PackAccount) => {
+    setLastRemoved(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/packs/${slug}/accounts`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(acct.linkedProfileId
+          ? { linkedProfileId: acct.linkedProfileId }
+          : { handle: acct.handle, displayName: acct.displayName, avatarUrl: acct.avatarUrl, profileUrl: acct.profileUrl }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to add the account back");
+      refreshPackData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    }
+  }, [slug, refreshPackData]);
 
   const handleToggleRemote = useCallback(async (acct: RemoteAccount) => {
     const h = acct.handle;
@@ -354,7 +405,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
       const d: ToggleResponse = await res.json();
       setRemoteAccounts((prev) => prev.map((r) => r.handle === h ? { ...r, inStarterPack: d.inStarterPack } : r));
       setTotalInPack(d.numAccounts);
-      // Refresh handle-based accounts so the row appears/disappears there too
+      // Refresh the pack list so the row appears/disappears there too
       refreshPackData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -363,6 +414,10 @@ export default function PackAccounts({ slug }: { slug: string }) {
 
   const pct = Math.min((totalInPack / MAX) * 100, 100);
   const atLimit = totalInPack >= MAX;
+  // Site members are listed once, as a member and not again as a remote account.
+  const known = new Set(results.map((r) => r.handle.toLowerCase()));
+  const remoteResults = debounced.trim() ? remoteAccounts.filter((ra) => !known.has(ra.handle.toLowerCase())) : [];
+  const foundCount = totalCount + remoteResults.length;
 
   return (
     <div className="space-y-6">
@@ -403,7 +458,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
             placeholder="Search by @user@instance, Bluesky handle, or display name..."
             className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors" />
         </div>
-        {debounced && <p className="text-xs text-white/40 mt-2">{loading ? "Searching..." : `${totalCount} result${totalCount !== 1 ? "s" : ""} found`}</p>}
+        {debounced && <p className="text-xs text-white/40 mt-2">{loading ? "Searching..." : `${foundCount} result${foundCount !== 1 ? "s" : ""} found`}</p>}
       </div>
 
       {/* Error */}
@@ -425,7 +480,7 @@ export default function PackAccounts({ slug }: { slug: string }) {
       )}
 
       {/* Empty results */}
-      {!loading && searched && results.length === 0 && remoteAccounts.length === 0 && (
+      {!loading && searched && results.length === 0 && remoteResults.length === 0 && (
         <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
           <p className="text-white/50 text-lg mb-1">No results</p>
           <p className="text-white/30 text-sm">Try a different search term or check the spelling</p>
@@ -456,14 +511,12 @@ export default function PackAccounts({ slug }: { slug: string }) {
       )}
 
       {/* Remote accounts found via instance search / @user@domain lookup */}
-      {remoteAccounts.length > 0 && (
+      {remoteResults.length > 0 && (
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-white/60 uppercase tracking-wider">
             Remote accounts found
           </h3>
-          {remoteAccounts
-            .filter((ra) => !results.some((r) => r.handle === ra.handle))
-            .map((remoteAccount) => {
+          {remoteResults.map((remoteAccount) => {
               const bluesky = isBlueskyBridgedHandle(remoteAccount.handle);
               return (
               <div key={remoteAccount.handle} className={rowClasses(bluesky)}>
@@ -493,22 +546,22 @@ export default function PackAccounts({ slug }: { slug: string }) {
         </div>
       )}
 
-      {/* Handle-based accounts (only when not searching) */}
-      {!debounced && handleAccounts.length > 0 && (
+      {/* Everyone in the pack (only when not searching) */}
+      {!debounced && packAccounts.length > 0 && (
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-white/60 uppercase tracking-wider">
-            Handle-based accounts ({handleAccounts.length})
+            In this pack ({packAccounts.length})
           </h3>
-          {handleAccounts.map((acct) => {
+          {packAccounts.map((acct) => {
             const bluesky = isBlueskyBridgedHandle(acct.handle);
             return (
-            <div key={acct.handle} className={rowClasses(bluesky)}>
-              <RowAvatar src={acct.avatarUrl} name={acct.displayName} bluesky={bluesky} />
+            <div key={acct.id} className={rowClasses(bluesky)}>
+              <RowAvatar src={acct.avatarUrl} name={acct.displayName || acct.handle} bluesky={bluesky} />
               <div className="min-w-0 flex-1">
-                <RowName name={acct.displayName || acct.handle} bluesky={bluesky} />
+                <RowName name={acct.displayName || acct.handle.split("@")[0]} bluesky={bluesky} />
                 <p className="text-white/50 text-xs truncate">@{acct.handle}</p>
               </div>
-              <button onClick={() => handleRemoveHandle(acct)} disabled={!!toggling[acct.handle]}
+              <button onClick={() => handleRemove(acct)} disabled={!!toggling[acct.handle]}
                 className="p-1.5 text-white/40 hover:text-red-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-lg hover:bg-white/5"
                 aria-label={`Remove ${acct.handle}`}
               >
@@ -521,6 +574,16 @@ export default function PackAccounts({ slug }: { slug: string }) {
           })}
         </div>
       )}
+
+      {/* Undo, fixed to the screen so it is visible anywhere in a long list */}
+      <div role="status" className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 pointer-events-none">
+        {lastRemoved && (
+          <div className="pointer-events-auto flex items-center gap-4 max-w-full px-4 py-3 rounded-lg bg-[#0D3559] border border-white/20 shadow-lg text-sm text-white">
+            <span className="truncate">Removed {lastRemoved.displayName || `@${lastRemoved.handle}`}</span>
+            <button onClick={() => handleUndoRemove(lastRemoved)} className="shrink-0 text-[#31dcb2] font-semibold hover:underline">Undo</button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

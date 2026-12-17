@@ -4,6 +4,7 @@ import type { APIRoute } from "astro";
 import { prisma } from "../../../../../lib/prisma";
 import { requireUser } from "../../../../../lib/api-helpers";
 import { getOwnerView } from "../../../../../lib/packs/revisions";
+import { buildHandle, normalizeHandle } from "../../../../../lib/social/handles";
 
 export const GET: APIRoute = async ({ url, locals }) => {
     const { user, error: authError } = requireUser(locals);
@@ -67,7 +68,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
                         },
                     },
                 },
-                orderBy: { createdAt: "asc" },
+                orderBy: [{ createdAt: "asc" }, { id: "asc" }],
             }),
             prisma.starterPackAccount.count({
                 where: { starterPackId: view.id },
@@ -81,12 +82,24 @@ export const GET: APIRoute = async ({ url, locals }) => {
             },
         });
 
-        const results = accounts.map((a) => ({
-            id: a.id,
-            addedAt: a.createdAt,
-            linkedProfile: a.linkedProfile,
-            discoverable: a.linkedProfile?.isActive ?? false,
-        }));
+        // Flat rows, as rendered by ReviewPack. Handle-only rows have no
+        // linked profile and count as discoverable, like in the count above.
+        const results = accounts.map((a) => {
+            const profile = a.linkedProfile;
+            let handle = "";
+            if (profile) handle = `@${buildHandle(profile.acct, profile.instanceDomain)}`;
+            else if (a.handle) handle = `@${normalizeHandle(a.handle)}`;
+            return {
+                id: a.id,
+                addedAt: a.createdAt,
+                linkedProfileId: a.linkedProfileId,
+                avatar: (profile ? profile.avatarUrl : a.avatarUrl) ?? "",
+                displayName: (profile ? profile.displayName : a.displayName) || handle.split("@")[1] || "",
+                handle,
+                followersCount: profile?.followersCount ?? 0,
+                discoverable: profile ? profile.isActive : true,
+            };
+        });
 
         return new Response(
             JSON.stringify({

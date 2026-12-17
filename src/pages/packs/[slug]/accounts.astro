@@ -2,6 +2,8 @@
 export const prerender = false;
 import Layout from "../../../layouts/Layout.astro";
 import PackAccounts from "../../../components/PackAccounts";
+import { isAdmin } from "../../../lib/api-helpers";
+import { isLivePack } from "../../../lib/packs/revisions";
 import { prisma } from "../../../lib/prisma";
 const user = Astro.locals.user;
 const { slug } = Astro.params;
@@ -9,12 +11,15 @@ if (!slug) return Astro.redirect("/packs");
 
 const pack = await prisma.starterPack.findFirst({
     where: { slug, deletedAt: null },
-    select: { title: true },
+    select: { title: true, status: true, publishedAt: true, createdById: true },
 });
 
 if (!user) {
     return Astro.redirect("/auth/login?redirect=/packs/" + slug + "/accounts");
 }
+
+// Don't reveal the title of a pack that isn't live to other users.
+const showTitle = pack && (isLivePack(pack) || pack.createdById === user.id || isAdmin(user));
 ---
 
 <Layout title="Manage Accounts - Furry Fediverse">
@@ -30,7 +35,7 @@ if (!user) {
                 >
                 <i class="fa-solid fa-chevron-right w-4 h-4 text-[#12384b]"></i>
                 <a href={`/packs/${slug}`} class="text-[#12384b] font-semibold"
-                    >{pack?.title ?? "Pack"}</a
+                    >{showTitle ? pack.title : "Pack"}</a
                 >
                 <i class="fa-solid fa-chevron-right w-4 h-4 text-[#12384b]"></i>
                 <span class="text-[#12384b] font-semibold">Manage Accounts</span>
@@ -43,16 +48,14 @@ if (!user) {
                             Manage Accounts
                         </h1>
                         <p class="text-white/50 text-sm mt-1">
-                            Add, remove, or reorder accounts in your starter pack
+                            Add or remove accounts. Changes are saved as you make them.
                         </p>
                     </div>
                     <a
                         href={`/packs/${slug}`}
-                        class="inline-flex items-center gap-2 shrink-0 bg-[#31dcb2] text-[#12384b] font-semibold px-5 py-2.5 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline"
-                        title="Account changes are saved as you make them"
+                        class="inline-flex items-center shrink-0 bg-white/10 text-white px-5 py-2.5 rounded-lg hover:bg-white/20 transition-colors no-underline"
                     >
-                        <i class="fa-solid fa-check w-4 h-4"></i>
-                        Save Changes
+                        Done
                     </a>
                 </div>
 

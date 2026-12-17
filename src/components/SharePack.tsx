@@ -313,6 +313,8 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
     const creatorProfileUrl = pack && typeof pack.created_by === "object" ? (pack.created_by as any).profileUrl || null : null;
     const creatorAcct = pack && typeof pack.created_by === "object" ? (pack.created_by as any).acct || null : null;
     const isOwner = !!(user && creatorId && user.id === creatorId);
+    // `status` is only sent to the owner and admins; visitors only ever get live packs.
+    const isLive = isPublished && (pack?.status ?? "approved") === "approved";
     const accountCount = pack?.accounts.length ?? 0;
     // Only hide the batch-follow button when we actually know the viewer's
     // following state (followingKnown) and they follow every account.
@@ -371,6 +373,22 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                 <RevisionBanner slug={slug} revision={pack.revision} onChanged={fetchPack} />
             )}
 
+            {isOwner && !isLive && !pack.is_revision && !pack.revision && pack.status !== "pending" && (
+                <div className="p-4 rounded-xl border bg-sky-500/10 border-sky-500/30 flex flex-wrap items-center gap-3">
+                    <p className="text-white/80 text-sm flex-1 min-w-[200px]">
+                        {pack.status === "rejected"
+                            ? "This pack wasn't approved. You can change it and submit it again."
+                            : "Only you can see this pack until you publish it."}
+                    </p>
+                    <a
+                        href={accountCount > 0 ? `/packs/${slug}/review` : `/packs/${slug}/accounts`}
+                        className="px-4 py-2 rounded-lg text-sm bg-[#31dcb2] text-[#12384b] font-semibold hover:bg-[#28c4a0] transition-colors no-underline"
+                    >
+                        {accountCount > 0 ? "Review and publish" : "Add accounts"}
+                    </a>
+                </div>
+            )}
+
             {/* Hero: splash with header blended over its lower portion */}
             <div className="relative">
                 <div className="relative aspect-[1200/630] rounded-t-xl overflow-hidden">
@@ -424,8 +442,8 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
             </div>
             </div>
 
-            {/* Follow options */}
-            {user ? (
+            {/* Follow options; only live packs can be followed */}
+            {!isLive ? null : user ? (
                 <div className="space-y-4">
                     {followResult ? (
                         <div className={`p-4 rounded-xl text-sm border ${
