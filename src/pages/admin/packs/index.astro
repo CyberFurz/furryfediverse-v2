@@ -92,7 +92,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 			</div>
 
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
-				<div class="bg-[#0D3559] rounded-xl p-5 border border-white/10 min-w-0">
+				<div class="bg-surface rounded-xl p-5 border border-white/10 min-w-0">
 					<div class="flex items-center gap-4">
 						<div class="shrink-0 w-12 h-12 bg-[#31dcb2] rounded-full flex items-center justify-center text-[#12384b]">
 							<i class="fa-solid fa-up-right-and-down-left-from-center w-6 h-6"></i>
@@ -104,7 +104,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 					</div>
 				</div>
 
-				<div class="bg-[#0D3559] rounded-xl p-5 border border-white/10 min-w-0">
+				<div class="bg-surface rounded-xl p-5 border border-white/10 min-w-0">
 					<div class="flex items-center gap-4">
 						<div class="shrink-0 w-12 h-12 bg-green-500/30 rounded-full flex items-center justify-center text-green-300">
 							<i class="fa-solid fa-circle-check w-6 h-6"></i>
@@ -116,7 +116,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 					</div>
 				</div>
 
-				<div class="bg-[#0D3559] rounded-xl p-5 border border-white/10 min-w-0">
+				<div class="bg-surface rounded-xl p-5 border border-white/10 min-w-0">
 					<div class="flex items-center gap-4">
 						<div class="shrink-0 w-12 h-12 bg-amber-500/30 rounded-full flex items-center justify-center text-amber-300">
 							<i class="fa-solid fa-circle-exclamation w-6 h-6"></i>
@@ -128,7 +128,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 					</div>
 				</div>
 
-				<div class="bg-[#0D3559] rounded-xl p-5 border border-white/10 min-w-0">
+				<div class="bg-surface rounded-xl p-5 border border-white/10 min-w-0">
 					<div class="flex items-center gap-4">
 						<div class="shrink-0 w-12 h-12 bg-red-500/30 rounded-full flex items-center justify-center text-red-300">
 							<i class="fa-solid fa-trash w-6 h-6"></i>
@@ -140,7 +140,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 					</div>
 				</div>
 
-				<div class="bg-[#0D3559] rounded-xl p-5 border border-white/10 min-w-0">
+				<div class="bg-surface rounded-xl p-5 border border-white/10 min-w-0">
 					<div class="flex items-center gap-4">
 						<div class="shrink-0 w-12 h-12 bg-blue-500/30 rounded-full flex items-center justify-center text-blue-300">
 							<i class="fa-solid fa-users w-6 h-6"></i>
@@ -153,25 +153,25 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 				</div>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl p-6 border border-white/10 mb-6">
+			<div class="bg-surface rounded-xl p-6 border border-white/10 mb-6">
 				<div class="flex flex-col xl:flex-row gap-3">
 					<form method="GET" class="flex-1 flex gap-3 min-w-0">
 						<input type="hidden" name="filter" value={filterParam} />
-						<input type="text" name="search" value={searchParam} placeholder="Search by title, slug, or creator..." class="flex-1 min-w-0 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
+						<input type="text" name="search" value={searchParam} placeholder="Search by title, slug, or creator..." class="flex-1 min-w-0 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
 						<button type="submit" class="bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-3 rounded-lg hover:bg-[#28c4a0] transition-colors">Search</button>
 					</form>
 					<div class="flex gap-2 flex-wrap">
-						<a href="/admin/packs" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">All</a>
-						<a href="/admin/packs?filter=draft" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'draft' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Draft</a>
-						<a href="/admin/packs?filter=pending" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'pending' ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Pending</a>
-						<a href="/admin/packs?filter=approved" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'approved' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Approved</a>
-						<a href="/admin/packs?filter=rejected" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'rejected' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Rejected</a>
-						<a href="/admin/packs?filter=deleted" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'deleted' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Deleted</a>
+						<a href="/admin/packs" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>All</a>
+						<a href="/admin/packs?filter=draft" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'draft' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Draft</a>
+						<a href="/admin/packs?filter=pending" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'pending' ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Pending</a>
+						<a href="/admin/packs?filter=approved" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'approved' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Approved</a>
+						<a href="/admin/packs?filter=rejected" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'rejected' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Rejected</a>
+						<a href="/admin/packs?filter=deleted" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'deleted' ? 'bg-red-500/20 text-red-300 border-red-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Deleted</a>
 					</div>
 				</div>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl border border-white/10 overflow-x-auto">
+			<div class="bg-surface rounded-xl border border-white/10 overflow-x-auto">
 				<table class="w-full min-w-[900px]">
 					<thead class="bg-white/5 border-b border-white/10">
 						<tr>
@@ -188,7 +188,7 @@ function getStatus(pack: { status: string; deletedAt: Date | null }): string {
 						{packs.map((pack) => {
 							const status = getStatus(pack);
 							return (
-								<tr class="border-b border-white/5 hover:bg-white/5 transition-colors {status === 'deleted' ? 'opacity-60' : ''}">
+								<tr class={`border-b border-white/5 hover:bg-white/5 transition-colors ${status === 'deleted' ? 'opacity-60' : ''}`}>
 									<td class="px-4 py-3">
 										<p class="text-white font-medium truncate max-w-[200px]" title={pack.title}>
 											{pack.title}

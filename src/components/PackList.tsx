@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import PackStatusBadge from "./PackStatusBadge";
 import { QueryClient, QueryClientProvider, useInfiniteQuery, keepPreviousData } from "@tanstack/react-query";
+import CardHint from "./CardHint";
 
 // --- Types ---
 interface Pack {
@@ -52,7 +53,7 @@ async function fetchPacks({ queryKey, pageParam }: { queryKey: readonly [string,
 // --- Skeleton ---
 function SkeletonCard() {
     return (
-        <div className="bg-white/5 rounded-xl p-6 border border-white/10 animate-pulse">
+        <div className="bg-surface rounded-xl p-6 border border-white/10 animate-pulse">
             <div className="aspect-[2/1] bg-white/5 rounded-lg mb-4" />
             <div className="h-5 bg-white/10 rounded w-3/4 mb-3" />
             <div className="h-4 bg-white/10 rounded w-full mb-2" />
@@ -67,16 +68,16 @@ function SkeletonCard() {
 }
 
 // --- Pack card ---
-function PackCard({ pack }: { pack: Pack }) {
+function PackCard({ pack, showHint = false, showStatus = false }: { pack: Pack; showHint?: boolean; showStatus?: boolean }) {
     const accountCount = pack._count?.accounts ?? pack.numAccounts ?? 0;
 
     return (
         <a
             href={`/packs/${pack.slug}`}
-            className="block bg-white/5 rounded-xl border border-white/10 overflow-hidden no-underline hover:border-[#31dcb2]/40 transition-colors group"
+            className="relative block bg-surface rounded-xl border border-white/10 no-underline hover:border-[#31dcb2]/40 transition-colors group"
         >
             {pack.splashImage ? (
-                <div className="aspect-[2/1] relative overflow-hidden">
+                <div className="aspect-[2/1] relative overflow-hidden rounded-t-xl">
                     <img
                         src={pack.splashImage}
                         alt={pack.title}
@@ -89,22 +90,34 @@ function PackCard({ pack }: { pack: Pack }) {
                     />
                 </div>
             ) : (
-                <div className="aspect-[2/1] bg-linear-to-br from-pink-500 to-purple-600" />
+                <div className="aspect-[2/1] bg-linear-to-br from-pink-500 to-purple-600 rounded-t-xl" />
             )}
             <div className="p-5">
                 <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-bold text-white text-lg truncate">{pack.title}</h3>
-                    <PackStatusBadge status={pack.status} publishedAt={pack.publishedAt} />
+                    <h3 className="font-bold text-white text-lg leading-snug line-clamp-2 break-words min-w-0">{pack.title}</h3>
+                    {showStatus ? <PackStatusBadge status={pack.status} publishedAt={pack.publishedAt} /> : null}
                 </div>
                 {pack.description && (
                     <p className="text-sm text-white/60 line-clamp-2 mb-3">{pack.description}</p>
                 )}
-                <div className="flex items-center gap-4 text-xs text-white/50 mb-3">
+                <div className="flex items-center gap-4 text-xs text-white/60 mb-3">
                     <span>by {pack.createdBy.name}</span>
                     <span>{accountCount} {accountCount === 1 ? "account" : "accounts"}</span>
                 </div>
                 <div className="flex flex-wrap gap-2"></div>
             </div>
+            {showHint ? (
+                <CardHint
+                    title="What's a starter pack?"
+                    side="left"
+                    storageKey="ff-pack-hint-seen"
+                    defaultOpen
+                >
+                    A ready-made list of real fediverse accounts, usually around
+                    a theme. Open one and follow everyone at once, or just pick
+                    the ones you like.
+                </CardHint>
+            ) : null}
         </a>
     );
 }
@@ -173,7 +186,7 @@ function PackListContent() {
     return (
         <div>
             {/* Tabs */}
-            <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1 border border-white/10 w-fit">
+            <div className="grid grid-cols-3 sm:flex gap-1 mb-6 bg-white/5 rounded-xl p-1 border border-white/10 sm:w-fit">
                 {[
                     { key: "community" as const, label: "Community" },
                     { key: "your" as const, label: "Your Starter Packs" },
@@ -182,7 +195,7 @@ function PackListContent() {
                     <button
                         key={t.key}
                         onClick={() => handleTabChange(t.key)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${tab === t.key
+                        className={`px-2 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors sm:whitespace-nowrap ${tab === t.key
                             ? "bg-[#31dcb2] text-[#12384b]"
                             : "text-white/60 hover:text-white hover:bg-white/5"
                         }`}
@@ -199,14 +212,14 @@ function PackListContent() {
                         Search
                     </label>
                     <div className="relative">
-                        <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                        <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
                         <input
                             id="pack-search"
                             type="text"
                             value={searchInput}
                             onChange={(e) => setSearchInput(e.target.value)}
                             placeholder="Search packs..."
-                            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+                            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
                         />
                     </div>
                 </div>
@@ -220,15 +233,15 @@ function PackListContent() {
                         onChange={(e) => setSort(e.target.value)}
                         className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors appearance-none"
                     >
-                        <option value="latest" className="bg-[#0A2B49]">Latest</option>
-                        <option value="oldest" className="bg-[#0A2B49]">Oldest</option>
+                        <option value="latest" className="bg-ground">Latest</option>
+                        <option value="oldest" className="bg-ground">Oldest</option>
                     </select>
                 </div>
             </div>
 
             {/* Username input for containing tab */}
             {tab === "containing" && (
-                <div className="mb-6 p-4 bg-[#0D3559] border border-white/15 rounded-xl">
+                <div className="mb-6 p-4 bg-surface border border-white/15 rounded-xl">
                     <label htmlFor="pack-username" className="block text-sm font-medium text-white/80 mb-2">
                         Find packs that include a fediverse profile
                     </label>
@@ -240,7 +253,7 @@ function PackListContent() {
                             onChange={(e) => setUsernameInput(e.target.value)}
                             onKeyDown={handleUsernameKeyDown}
                             placeholder="@username@domain"
-                            className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+                            className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
                         />
                         <button
                             onClick={handleUsernameSearch}
@@ -257,9 +270,9 @@ function PackListContent() {
 
             {/* Auth required */}
             {isAuthError && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Authentication Required</p>
-                    <p className="text-white/40 text-sm mb-4">Please log in to see your starter packs</p>
+                    <p className="text-white/60 text-sm mb-4">Please log in to see your starter packs</p>
                     <a
                         href="/auth/login"
                         className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline"
@@ -280,9 +293,9 @@ function PackListContent() {
 
             {/* Error (non-auth) */}
             {isError && !isAuthError && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
                     <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-                    <p className="text-white/40 text-sm mb-4">
+                    <p className="text-white/60 text-sm mb-4">
                         {error instanceof Error ? error.message : "Failed to load packs"}
                     </p>
                     <button
@@ -296,9 +309,9 @@ function PackListContent() {
 
             {/* Empty */}
             {!isLoading && !isError && packs.length === 0 && (
-                <div className="text-center py-16 bg-white/5 rounded-xl border border-white/10">
-                    <p className="text-white/50 text-lg mb-2">No starter packs found</p>
-                    <p className="text-white/40 text-sm">
+                <div className="text-center py-16 bg-surface rounded-xl border border-white/10">
+                    <p className="text-white/60 text-lg mb-2">No starter packs found</p>
+                    <p className="text-white/60 text-sm">
                         {tab === "community"
                             ? "No packs have been published yet. Check back later!"
                             : tab === "your"
@@ -312,8 +325,8 @@ function PackListContent() {
             {packs.length > 0 && (
                 <>
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                        {packs.map((pack) => (
-                            <PackCard key={pack.id} pack={pack} />
+                        {packs.map((pack, i) => (
+                            <PackCard key={pack.id} pack={pack} showHint={i === 0} showStatus={tab === "your"} />
                         ))}
                     </div>
 
@@ -328,7 +341,7 @@ function PackListContent() {
                                 {isFetchingNextPage ? "Loading..." : "Load More"}
                             </button>
                             {data?.pages[0]?.pagination && (
-                                <p className="text-xs text-white/40">
+                                <p className="text-xs text-white/60">
                                     Showing {packs.length} of {data.pages[0].pagination.totalCount} packs
                                 </p>
                             )}

@@ -73,7 +73,7 @@ const totalPages = Math.ceil(total / limit);
 <Layout title="User Management - Admin - Furry Fediverse">
 	<main class="p-2 md:p-5 lg:px-60 2xl:px-80">
 		<div class="py-8">
-			<div class="flex items-center justify-between mb-8">
+			<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
 				<div>
 					<h1 class="text-3xl font-bold text-white">
 						User <span class="text-[#31dcb2]">Management</span>
@@ -93,16 +93,16 @@ const totalPages = Math.ceil(total / limit);
 				</div>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl p-6 border border-white/10 mb-6">
-				<form method="GET" class="flex gap-3">
+			<div class="bg-surface rounded-xl p-6 border border-white/10 mb-6">
+				<form method="GET" class="flex flex-wrap gap-3">
 					<input
 						type="text"
 						name="search"
 						value={searchParam}
 						placeholder="Search by email..."
-						class="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
+						class="w-full sm:w-auto sm:flex-1 min-w-0 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors"
 					/>
-					<select name="limit" class="px-3 py-3 bg-white/5 border border-white/20 rounded-lg text-white" title="Users per page">
+					<select name="limit" class="px-3 py-3 flex-1 sm:flex-none bg-white/5 border border-white/20 rounded-lg text-white" title="Users per page">
 						{[50, 100, 250, 500].map((n) => <option value={n} selected={n === limit}>{n} / page</option>)}
 					</select>
 					<button type="submit" class="bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-3 rounded-lg hover:bg-[#28c4a0] transition-colors">
@@ -111,26 +111,26 @@ const totalPages = Math.ceil(total / limit);
 				</form>
 			</div>
 
-			<div id="bulk-bar" class="hidden sticky top-2 z-40 bg-red-900/80 backdrop-blur border border-red-500/50 rounded-xl px-6 py-3 mb-4 flex items-center justify-between gap-4">
+			<div id="bulk-bar" class="hidden sticky top-2 z-40 bg-red-900/80 backdrop-blur border border-red-500/50 rounded-xl px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
 				<span class="text-white text-sm"><span id="bulk-count">0</span> selected</span>
-				<div class="flex gap-2">
+				<div class="flex flex-wrap gap-2">
 					<button id="bulk-select-unlinked" class="px-3 py-2 text-sm bg-white/10 border border-white/20 rounded-lg text-white hover:bg-white/20">Select all without fediverse</button>
 					<button id="bulk-clear" class="px-3 py-2 text-sm bg-white/10 border border-white/20 rounded-lg text-white hover:bg-white/20">Clear</button>
 					<button id="bulk-delete" class="px-4 py-2 text-sm bg-red-600 font-semibold rounded-lg text-white hover:bg-red-500 disabled:opacity-50">Delete selected</button>
 				</div>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl border border-white/10 overflow-hidden">
-				<table class="w-full">
+			<div class="bg-surface rounded-xl border border-white/10 overflow-x-auto">
+				<table class="w-full min-w-[820px]">
 					<thead class="bg-white/5 border-b border-white/10">
 						<tr>
-							<th class="pl-6 py-4 w-8"><input type="checkbox" id="select-all" title="Select all on this page" class="w-4 h-4 accent-[#31dcb2] cursor-pointer" /></th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">User</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Fediverse</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Role</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Status</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Created</th>
-							<th class="text-right px-6 py-4 text-white/60 font-medium text-sm">Actions</th>
+							<th class="pl-4 py-3 w-8"><input type="checkbox" id="select-all" title="Select all on this page" class="w-4 h-4 accent-[#31dcb2] cursor-pointer" /></th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">User</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Fediverse</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Role</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Status</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Created</th>
+							<th class="sticky right-0 bg-[color-mix(in_srgb,white_5%,var(--color-surface))] text-right px-4 py-3 text-white/60 font-medium text-sm">Actions</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -140,14 +140,14 @@ const totalPages = Math.ceil(total / limit);
 							const linked = linkedByUser.get(u.id);
 							return (
 								<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-									<td class="pl-6 py-4">
+									<td class="pl-4 py-3">
 										{protectedUser ? (
 											<input type="checkbox" disabled title="Admins and yourself cannot be bulk deleted" class="w-4 h-4 opacity-30" />
 										) : (
 											<input type="checkbox" class="row-select w-4 h-4 accent-[#31dcb2] cursor-pointer" data-user-id={u.id} data-linked={linked ? "1" : "0"} />
 										)}
 									</td>
-									<td class="px-6 py-4">
+									<td class="px-4 py-3">
 										<div class="flex items-center gap-3">
 											<div class="w-10 h-10 bg-[#31dcb2] rounded-full flex items-center justify-center text-[#12384b] font-bold text-sm shrink-0">
 												{u.name?.charAt(0).toUpperCase() || "U"}
@@ -158,14 +158,14 @@ const totalPages = Math.ceil(total / limit);
 											</div>
 										</div>
 									</td>
-									<td class="px-6 py-4 text-sm">
+									<td class="px-4 py-3 text-sm">
 										{linked ? (
-											<span class="text-[#9ff0dc] break-all">{linked}</span>
+											<span class="text-[#9ff0dc] whitespace-nowrap">{linked}</span>
 										) : (
-											<span class="px-2 py-1 bg-yellow-500/20 text-yellow-300 rounded text-xs font-medium">None (legacy)</span>
+											<span class="whitespace-nowrap px-2 py-1 bg-yellow-500/20 text-yellow-300 rounded text-xs font-medium">None (legacy)</span>
 										)}
 									</td>
-									<td class="px-6 py-4">
+									<td class="px-4 py-3">
 										<div class="flex gap-1 flex-wrap">
 											{userRoles.map((r: string) => (
 												<span class={`px-2 py-1 rounded text-xs font-medium ${r === "admin" ? "bg-purple-500/20 text-purple-300" : "bg-blue-500/20 text-blue-300"}`}>
@@ -174,17 +174,17 @@ const totalPages = Math.ceil(total / limit);
 											))}
 										</div>
 									</td>
-									<td class="px-6 py-4">
+									<td class="px-4 py-3">
 										{u.banned ? (
 											<span class="px-2 py-1 bg-red-500/20 text-red-300 rounded text-xs font-medium">Banned</span>
 										) : (
 											<span class="px-2 py-1 bg-green-500/20 text-green-300 rounded text-xs font-medium">Active</span>
 										)}
 									</td>
-									<td class="px-6 py-4 text-white/60 text-sm">
+									<td class="px-4 py-3 text-white/60 text-sm">
 										{new Date(u.createdAt).toLocaleDateString()}
 									</td>
-									<td class="px-6 py-4">
+									<td class="sticky right-0 bg-surface px-4 py-3">
 										<div class="flex items-center justify-end gap-2">
 											<button class="edit-user-btn p-2 rounded hover:bg-white/10 transition-colors" data-user-id={u.id} data-user-name={u.name} data-user-email={u.email} data-user-role={u.role || "user"} title="Edit user">
 												<svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m1.414-1.414a2 2 0 012.828 0L19 14.414m0 0l-4.414 4.414M15 3h6v6"></path></svg>
@@ -233,7 +233,7 @@ const totalPages = Math.ceil(total / limit);
 <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
 
 <div id="create-user-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-	<div class="bg-[#0D3559] rounded-xl border border-white/20 w-full max-w-md p-6">
+	<div class="bg-surface rounded-xl border border-white/20 w-full max-w-md p-6">
 		<div class="flex items-center justify-between mb-6">
 			<h2 class="text-xl font-bold text-white">Create User</h2>
 			<button id="close-create-modal" class="text-white/60 hover:text-white">
@@ -243,15 +243,15 @@ const totalPages = Math.ceil(total / limit);
 		<form id="create-user-form" class="space-y-4">
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Name</label>
-				<input type="text" id="create-name" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="Full name" />
+				<input type="text" id="create-name" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="Full name" />
 			</div>
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Email</label>
-				<input type="email" id="create-email" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="user@example.com" />
+				<input type="email" id="create-email" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="user@example.com" />
 			</div>
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Password</label>
-				<input type="password" id="create-password" required minlength="8" class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="Minimum 8 characters" />
+				<input type="password" id="create-password" required minlength="8" class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" placeholder="Minimum 8 characters" />
 			</div>
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Role</label>
@@ -269,7 +269,7 @@ const totalPages = Math.ceil(total / limit);
 </div>
 
 <div id="edit-user-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-	<div class="bg-[#0D3559] rounded-xl border border-white/20 w-full max-w-md p-6">
+	<div class="bg-surface rounded-xl border border-white/20 w-full max-w-md p-6">
 		<div class="flex items-center justify-between mb-6">
 			<h2 class="text-xl font-bold text-white">Edit User</h2>
 			<button id="close-edit-modal" class="text-white/60 hover:text-white">
@@ -280,11 +280,11 @@ const totalPages = Math.ceil(total / limit);
 			<input type="hidden" id="edit-user-id" />
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Name</label>
-				<input type="text" id="edit-name" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
+				<input type="text" id="edit-name" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
 			</div>
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Email</label>
-				<input type="email" id="edit-email" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
+				<input type="email" id="edit-email" required class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
 			</div>
 			<div>
 				<label class="block text-sm font-medium text-white/80 mb-2">Role</label>
