@@ -78,7 +78,7 @@ function SplashEditor({ slug, initialImage, initialCustom }: { slug: string; ini
     <div>
       <span className="block text-sm font-medium text-white/80 mb-2">
         Cover Image{" "}
-        <span className="text-white/40">({custom ? "custom upload" : "auto-generated"})</span>
+        <span className="text-white/60">({custom ? "custom upload" : "auto-generated"})</span>
       </span>
       <div className="relative aspect-[1200/630] rounded-lg overflow-hidden border border-white/20 bg-white/5">
         {image ? (
@@ -125,7 +125,7 @@ function SplashEditor({ slug, initialImage, initialCustom }: { slug: string; ini
           }}
         />
       </div>
-      <p className="text-white/40 text-xs mt-2">
+      <p className="text-white/60 text-xs mt-2">
         PNG, JPEG, WebP, or GIF up to 5 MB. Cropped to 1200×630. Changes apply immediately.
       </p>
       {message && (
@@ -210,7 +210,7 @@ export default function EditPack({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+      <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
         <div className="space-y-6 animate-pulse">
           <div className="h-4 bg-white/10 rounded w-1/4" />
           <div className="h-12 bg-white/5 rounded-lg" />
@@ -224,9 +224,9 @@ export default function EditPack({ slug }: { slug: string }) {
 
   if (fetchError) {
     return (
-      <div className="max-w-2xl mx-auto text-center py-20 bg-white/5 rounded-xl border border-white/10">
+      <div className="max-w-2xl mx-auto text-center py-20 bg-surface rounded-xl border border-white/10">
         <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-        <p className="text-white/40 text-sm mb-6">{fetchError}</p>
+        <p className="text-white/60 text-sm mb-6">{fetchError}</p>
         <button
           onClick={() => window.location.reload()}
           className="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-colors text-sm"
@@ -238,7 +238,7 @@ export default function EditPack({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+    <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
       {liveNotice && (
         <div className="mb-6 p-3 rounded-lg border bg-sky-500/10 border-sky-500/30 text-sky-100 text-sm">
           {liveNotice === "new"
@@ -265,7 +265,7 @@ export default function EditPack({ slug }: { slug: string }) {
             onBlur={() => setTouched((t) => ({ ...t, title: true }))}
             placeholder="e.g. Mustelid Lovers Pack"
             maxLength={120}
-            className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors ${
+            className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors ${
               titleError ? "border-red-400" : "border-white/20"
             }`}
             disabled={submitting}
@@ -286,7 +286,7 @@ export default function EditPack({ slug }: { slug: string }) {
             placeholder="Describe what this pack is about..."
             rows={4}
             maxLength={500}
-            className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors resize-vertical ${
+            className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors resize-vertical ${
               descError ? "border-red-400" : "border-white/20"
             }`}
             disabled={submitting}
