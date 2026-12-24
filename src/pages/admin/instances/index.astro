@@ -49,7 +49,7 @@ const currentPage = pageParam;
 <Layout title="Instance Management - Admin - Furry Fediverse">
 	<main class="p-2 md:p-5 lg:px-60 2xl:px-80">
 		<div class="py-8">
-			<div class="flex items-center justify-between mb-8">
+			<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
 				<div>
 					<h1 class="text-3xl font-bold text-white">
 						Instance <span class="text-[#31dcb2]">Management</span>
@@ -61,57 +61,57 @@ const currentPage = pageParam;
 				<span class="text-white/60 text-sm">{total} total instances</span>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl p-6 border border-white/10 mb-6">
-				<div class="flex gap-3">
-					<form method="GET" class="flex-1 flex gap-3">
+			<div class="bg-surface rounded-xl p-6 border border-white/10 mb-6">
+				<div class="flex flex-col xl:flex-row gap-3">
+					<form method="GET" class="flex-1 flex gap-3 min-w-0">
 						<input type="hidden" name="filter" value={filterParam} />
-						<input type="text" name="search" value={searchParam} placeholder="Search by domain or title..." class="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
+						<input type="text" name="search" value={searchParam} placeholder="Search by domain or title..." class="flex-1 min-w-0 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]" />
 						<button type="submit" class="bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-3 rounded-lg hover:bg-[#28c4a0] transition-colors">Search</button>
 					</form>
-					<div class="flex gap-2">
-						<a href="/admin/instances?{filter=}" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">All</a>
-						<a href="/admin/instances?filter=verified" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'verified' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Verified</a>
-						<a href="/admin/instances?filter=unverified" class="px-3 py-2 rounded-lg border text-sm no-underline {filterParam === 'unverified' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}">Unverified</a>
+					<div class="flex flex-wrap gap-2">
+						<a href="/admin/instances" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === '' ? 'bg-[#31dcb2] text-[#12384b] border-[#31dcb2]' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>All</a>
+						<a href="/admin/instances?filter=verified" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'verified' ? 'bg-green-500/20 text-green-300 border-green-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Verified</a>
+						<a href="/admin/instances?filter=unverified" class={`px-3 py-2 rounded-lg border text-sm no-underline ${filterParam === 'unverified' ? 'bg-yellow-500/20 text-yellow-300 border-yellow-500/50' : 'bg-white/5 border-white/20 text-white hover:bg-white/10'}`}>Unverified</a>
 					</div>
 				</div>
 			</div>
 
-			<div class="bg-[#0D3559] rounded-xl border border-white/10 overflow-hidden">
-				<table class="w-full">
+			<div class="bg-surface rounded-xl border border-white/10 overflow-x-auto">
+				<table class="w-full min-w-[720px]">
 					<thead class="bg-white/5 border-b border-white/10">
 						<tr>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Instance</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Type</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Users</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Status</th>
-							<th class="text-left px-6 py-4 text-white/60 font-medium text-sm">Added By</th>
-							<th class="text-right px-6 py-4 text-white/60 font-medium text-sm">Actions</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Instance</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Type</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Users</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Status</th>
+							<th class="text-left px-4 py-3 text-white/60 font-medium text-sm">Added By</th>
+							<th class="sticky right-0 bg-[color-mix(in_srgb,white_5%,var(--color-surface))] text-right px-4 py-3 text-white/60 font-medium text-sm">Actions</th>
 						</tr>
 					</thead>
 					<tbody>
 						{instances.map((instance) => (
 							<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-								<td class="px-6 py-4">
+								<td class="px-4 py-3">
 									<div>
 										<p class="text-white font-medium">{instance.title}</p>
 										<p class="text-white/60 text-sm">{instance.domain}</p>
 									</div>
 								</td>
-								<td class="px-6 py-4">
+								<td class="px-4 py-3">
 									<span class="px-2 py-1 bg-blue-500/20 text-blue-300 rounded text-xs font-medium capitalize">{instance.instanceType}</span>
 								</td>
-								<td class="px-6 py-4 text-white/60">{instance.userCount.toLocaleString()}</td>
-								<td class="px-6 py-4">
+								<td class="px-4 py-3 text-white/60">{instance.userCount.toLocaleString()}</td>
+								<td class="px-4 py-3">
 									{instance.verified ? (
 										<span class="px-2 py-1 bg-green-500/20 text-green-300 rounded text-xs font-medium">Verified</span>
 									) : (
 										<span class="px-2 py-1 bg-yellow-500/20 text-yellow-300 rounded text-xs font-medium">Unverified</span>
 									)}
 								</td>
-								<td class="px-6 py-4 text-white/60 text-sm">
+								<td class="px-4 py-3 text-white/60 text-sm">
 									{instance.addedBy.name}
 								</td>
-								<td class="px-6 py-4">
+								<td class="sticky right-0 bg-surface px-4 py-3">
 									<div class="flex items-center justify-end gap-2">
 										{!instance.verified && (
 											<button class="p-2 rounded hover:bg-white/10 transition-colors" data-instance-id={instance.id} data-action="forceApprove" title="Force approve">

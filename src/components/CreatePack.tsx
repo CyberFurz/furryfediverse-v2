@@ -69,7 +69,7 @@ export default function CreatePack() {
     };
 
     return (
-        <div className="max-w-2xl mx-auto bg-white/5 rounded-xl border border-white/10 p-6 md:p-8">
+        <div className="max-w-2xl mx-auto bg-surface rounded-xl border border-white/10 p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Title */}
                 <div>
@@ -84,7 +84,7 @@ export default function CreatePack() {
                         onBlur={() => setTouched((t) => ({ ...t, title: true }))}
                         placeholder="e.g. Mustelid Lovers Pack"
                         maxLength={120}
-                        className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors ${
+                        className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors ${
                             titleError ? "border-red-400" : "border-white/20"
                         }`}
                         disabled={submitting}
@@ -107,7 +107,7 @@ export default function CreatePack() {
                         placeholder="Describe what this pack is about..."
                         rows={4}
                         maxLength={500}
-                        className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors resize-vertical ${
+                        className={`w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2] transition-colors resize-vertical ${
                             descError ? "border-red-400" : "border-white/20"
                         }`}
                         disabled={submitting}
@@ -120,7 +120,7 @@ export default function CreatePack() {
                 {/* CSV Upload */}
                 <div>
                     <label className="block text-sm font-medium text-white/80 mb-2">
-                        Import from Mastodon Takeout CSV <span className="text-white/40">(optional)</span>
+                        Import from Mastodon Takeout CSV <span className="text-white/60">(optional)</span>
                     </label>
                     <div
                         className={`relative border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${
@@ -148,15 +148,15 @@ export default function CreatePack() {
                             <div className="space-y-1">
                                 <FontAwesomeIcon icon={faCircleCheck} className="w-8 h-8 mx-auto text-[#31dcb2]" />
                                 <p className="text-[#31dcb2] font-medium text-sm">{csvFile.name}</p>
-                                <p className="text-white/40 text-xs">Click to change file</p>
+                                <p className="text-white/60 text-xs">Click to change file</p>
                             </div>
                         ) : (
                             <div className="space-y-1">
-                                <FontAwesomeIcon icon={faFileArrowUp} className="w-8 h-8 mx-auto text-white/40" />
+                                <FontAwesomeIcon icon={faFileArrowUp} className="w-8 h-8 mx-auto text-white/60" />
                                 <p className="text-white/60 text-sm">
                                     <span className="text-[#31dcb2] font-medium">Click to upload</span> or drag and drop
                                 </p>
-                                <p className="text-white/40 text-xs">CSV/JSON-File</p>
+                                <p className="text-white/60 text-xs">CSV/JSON-File</p>
                             </div>
                         )}
                         <input
@@ -171,7 +171,7 @@ export default function CreatePack() {
                             }}
                         />
                     </div>
-                    <p className="text-white/40 text-xs mt-2">
+                    <p className="text-white/60 text-xs mt-2">
                         Packs hold up to 150 accounts. Larger imports are truncated.
                     </p>
                 </div>

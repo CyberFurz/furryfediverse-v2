@@ -1,2 +1,65 @@
 @import "tailwindcss";
 @import "../public/fontawesome-free/css/all.min.css";
+
+/* Dark blue family. Change the look here, not in the components. */
+@theme {
+    --color-ground: #12374a;
+    --color-surface: #103345;
+    --color-surface-high: #245a75;
+    --color-surface-band: #235670;
+    --color-popover: #0d2a39;
+    --color-deep: #0d2a39;
+    --color-scrim: #0a212d;
+    --color-art-tint: #24546c;
+    --color-ink: #12374a;
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Space Grotesk (SIL OFL 1.1), one variable file per subset. */
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 300 700;
+    font-display: swap;
+    src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 300 700;
+    font-display: swap;
+    src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+    h1, h2, h3 {
+        font-family: var(--font-display);
+    }
+}
+
+/* Site-wide background: art by @Withelias at meow.social, credited in the
+   footer and on /legal/attributions. Multiplying it with the tint keeps it in
+   the brand's blues and caps its brightness: even white sky ends up no lighter
+   than about #1c475d, so text can sit on it. Keep bare text at white/60 or up;
+   anything fainter belongs on a solid card (bg-surface). */
+.site-bg {
+    background-color: var(--color-art-tint);
+    background-image: linear-gradient(color-mix(in srgb, var(--color-ground) 45%, transparent) 0 100%), url("/images/art/withelias-bg.jpg");
+    background-blend-mode: normal, multiply;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Browser surfaces carry the design too: selection, caret, focus, scrollbar. */
+::selection {
+    background: #31dcb2;
+    color: var(--color-ground);
+}
+:focus-visible {
+    outline: 2px solid #31dcb2;
+    outline-offset: 2px;
+}
+html {
+    scrollbar-color: #31dcb2 var(--color-ground);
+}

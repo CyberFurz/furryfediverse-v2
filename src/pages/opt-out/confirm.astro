@@ -16,7 +16,7 @@ const pending = token ? await findPendingByToken(token) : null;
 			<h1 class="text-3xl font-bold text-white mb-6">Confirm opt-out</h1>
 
 			{pending ? (
-				<div id="confirm-box" class="bg-[#0D3559] rounded-xl p-6 border border-white/10 space-y-4">
+				<div id="confirm-box" class="bg-surface rounded-xl p-6 border border-white/10 space-y-4">
 					<p class="text-white/80">
 						Remove <strong class="text-white">@{pending.handle}</strong> from all starter packs on Furry Fediverse
 						and prevent it from being added in the future?
@@ -31,7 +31,7 @@ const pending = token ? await findPendingByToken(token) : null;
 					<div id="confirm-result" class="hidden p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
 				</div>
 			) : (
-				<div class="bg-[#0D3559] rounded-xl p-6 border border-white/10">
+				<div class="bg-surface rounded-xl p-6 border border-white/10">
 					<p class="text-white/80 mb-4">This confirmation link is invalid, has expired, or was already used.</p>
 					<a href="/opt-out" class="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-5 py-2 rounded-lg hover:bg-[#28c4a0] no-underline">
 						Request a new link

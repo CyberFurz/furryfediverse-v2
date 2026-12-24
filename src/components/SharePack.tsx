@@ -46,16 +46,16 @@ interface FollowAllResult {
 function SkeletonShare() {
     return (
         <div className="space-y-6 animate-pulse">
-            <div className="aspect-[1200/630] bg-white/5 rounded-xl border border-white/10" />
+            <div className="aspect-[1200/630] bg-surface rounded-xl border border-white/10" />
             <div className="h-8 bg-white/10 rounded w-2/3" />
             <div className="h-4 bg-white/10 rounded w-1/3" />
             <div className="h-4 bg-white/10 rounded w-full" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[1, 2, 3, 4].map(i => <div key={i} className="h-20 bg-white/5 rounded-xl border border-white/10" />)}
+                {[1, 2, 3, 4].map(i => <div key={i} className="h-20 bg-surface rounded-xl border border-white/10" />)}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {Array.from({ length: 6 }).map((_, i) => (
-                    <div key={i} className="bg-white/5 rounded-xl p-4 border border-white/10 space-y-3">
+                    <div key={i} className="bg-surface rounded-xl p-4 border border-white/10 space-y-3">
                         <div className="flex items-center gap-3">
                             <div className="w-12 h-12 bg-white/10 rounded-full shrink-0" />
                             <div className="space-y-2 flex-1 min-w-0">
@@ -74,7 +74,7 @@ function SkeletonShare() {
 function AccountCard({ a }: { a: PackAccount }) {
     const bluesky = isBlueskyBridgedHandle(a.handle);
     return (
-        <div className={`rounded-xl p-4 border ${bluesky ? BLUESKY_CARD_CLASSES : "bg-white/5 border-white/10"}`}>
+        <div className={`rounded-xl p-4 border ${bluesky ? BLUESKY_CARD_CLASSES : "bg-surface border-white/10"}`}>
             <div className="flex items-center gap-3 mb-2">
                 <div className="relative shrink-0">
                     {a.avatar ? (
@@ -91,10 +91,10 @@ function AccountCard({ a }: { a: PackAccount }) {
                         <p className="text-white font-semibold text-sm truncate">{a.name}</p>
                         {bluesky && <BlueskyLabel />}
                     </div>
-                    <p className="text-white/50 text-xs truncate">{a.handle}</p>
+                    <p className="text-white/60 text-xs truncate">{a.handle}</p>
                 </div>
             </div>
-            {a.followers_count > 0 && <p className="text-xs text-white/50">{a.followers_count.toLocaleString()} followers</p>}
+            {a.followers_count > 0 && <p className="text-xs text-white/60">{a.followers_count.toLocaleString()} followers</p>}
             {a.following ? (
                 <span className="mt-3 inline-flex items-center gap-1.5 w-full justify-center py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium">
                     Following
@@ -133,7 +133,7 @@ function AdminDropdown({ slug, published, publishing, onTogglePublish, deleting,
                 <FontAwesomeIcon icon={faEllipsisVertical} className="w-5 h-5" />
             </button>
             {open && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-[#0D3559] border border-white/15 rounded-xl shadow-xl z-50 py-1">
+                <div className="absolute right-0 top-full mt-2 w-56 bg-surface border border-white/15 rounded-xl shadow-xl z-50 py-1">
                     <a href={`/packs/${slug}/edit`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Edit Pack</a>
                     <a href={`/packs/${slug}/accounts`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Manage Accounts</a>
                     <a href={`/packs/${slug}/review`} onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:bg-white/10 transition-colors no-underline">Review</a>
@@ -334,9 +334,9 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
     if (error === "not-found") {
         return (
-            <div className="text-center py-20 bg-white/5 rounded-xl border border-white/10">
+            <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-xl mb-2">Pack Not Found</p>
-                <p className="text-white/40 text-sm mb-6">This starter pack doesn't exist or has been removed.</p>
+                <p className="text-white/60 text-sm mb-6">This starter pack doesn't exist or has been removed.</p>
                 <a href="/packs" className="inline-block bg-[#31dcb2] text-[#12384b] font-semibold px-6 py-2 rounded-lg hover:bg-[#28c4a0] transition-colors no-underline">Browse Packs</a>
             </div>
         );
@@ -344,9 +344,9 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
     if (error) {
         return (
-            <div className="text-center py-20 bg-white/5 rounded-xl border border-white/10">
+            <div className="text-center py-20 bg-surface rounded-xl border border-white/10">
                 <p className="text-white/60 text-lg mb-2">Something went wrong</p>
-                <p className="text-white/40 text-sm mb-6">{error}</p>
+                <p className="text-white/60 text-sm mb-6">{error}</p>
                 <button onClick={fetchPack} className="bg-white/10 text-white px-6 py-2 rounded-lg hover:bg-white/20 transition-colors text-sm">Try Again</button>
             </div>
         );
@@ -391,13 +391,13 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
 
             {/* Hero: splash with header blended over its lower portion */}
             <div className="relative">
-                <div className="relative aspect-[1200/630] rounded-t-xl overflow-hidden">
+                <div className="relative aspect-[1200/630] rounded-t-xl overflow-hidden mask-b-from-60% mask-b-to-100%">
                     {pack.splash_image ? (
                         <img src={pack.splash_image} alt={pack.title} className="w-full h-full object-cover" />
                     ) : (
                         <div className="w-full h-full bg-linear-to-br from-pink-500 to-purple-600" />
                     )}
-                    <div className="absolute inset-0 bg-linear-to-t from-[#0A2B49] via-[#0A2B49]/60 via-35% to-transparent to-70%" />
+                    <div className="absolute inset-0 bg-linear-to-t from-ground via-ground/60 via-35% to-transparent to-70%" />
                 </div>
 
             {/* Header */}
@@ -489,7 +489,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                                             <li key={i}><span className="text-white/60">{e.error}</span> for <span className="text-white/80">{e.acct}</span></li>
                                         ))}
                                         {followResult.errors.length > 5 && (
-                                            <li className="text-white/40">...and {followResult.errors.length - 5} more</li>
+                                            <li className="text-white/60">...and {followResult.errors.length - 5} more</li>
                                         )}
                                     </ul>
                                 </details>
@@ -531,7 +531,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                                         : "Follow next 25 accounts"
                                 }
                             </button>
-                            <p className="text-white/40 text-xs">
+                            <p className="text-white/60 text-xs">
                                 Follows up to 25 accounts you don't already follow, one per minute.
                                 You can follow the rest one by one below, or{" "}
                                 <a href={`/api/packs/${slug}/follow?format=csv`} className="text-[#31dcb2] hover:underline" download>
@@ -543,7 +543,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                     )}
                 </div>
             ) : (
-                <div className="p-4 rounded-xl text-sm border bg-white/5 border-white/10 text-white/60">
+                <div className="p-4 rounded-xl text-sm border bg-surface border-white/10 text-white/60">
                     <a href="/auth/settings" className="text-[#31dcb2] hover:underline font-medium">Log in</a>
                     {" "}to follow accounts in this pack, or{" "}
                     <a href={`/api/packs/${slug}/follow?format=csv`} className="text-[#31dcb2] hover:underline" download>
@@ -558,7 +558,7 @@ export default function SharePack({ slug, user = null, hasLinkedProfile = false 
                 <div>
                     <h2 className="text-lg font-semibold text-white mb-4">Accounts ({accountCount})</h2>
                     {pack.accounts.some((a) => !a.discoverable) && (
-                        <p className="text-white/40 text-xs mb-4 -mt-2">
+                        <p className="text-white/60 text-xs mb-4 -mt-2">
                             They may look incomplete here, but they will still work with the
                             follow and CSV import options.
                         </p>

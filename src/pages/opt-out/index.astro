@@ -20,7 +20,7 @@ import Layout from "../../layouts/Layout.astro";
 				<li>If someone else enters your handle, nothing happens unless you confirm.</li>
 			</ul>
 
-			<form id="opt-out-form" class="bg-[#0D3559] rounded-xl p-6 border border-white/10 space-y-4">
+			<form id="opt-out-form" class="bg-surface rounded-xl p-6 border border-white/10 space-y-4">
 				<label for="opt-out-handle" class="block text-sm font-medium text-white/80">Your fediverse handle</label>
 				<input
 					id="opt-out-handle"
@@ -32,7 +32,7 @@ import Layout from "../../layouts/Layout.astro";
 					spellcheck="false"
 					placeholder="@name@instance.social"
 					maxlength="254"
-					class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]"
+					class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-[#31dcb2] focus:ring-1 focus:ring-[#31dcb2]"
 				/>
 				<button
 					id="opt-out-submit"
@@ -44,7 +44,7 @@ import Layout from "../../layouts/Layout.astro";
 				<div id="opt-out-result" class="hidden p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
 			</form>
 
-			<p class="text-white/40 text-xs mt-4">
+			<p class="text-white/60 text-xs mt-4">
 				Make sure your account accepts direct messages from accounts you don't follow, or check your
 				filtered/requests inbox. Messages come from
 				<a href="https://cyberfurz.social/@furryfediverse" target="_blank" rel="noopener noreferrer" class="text-[#31dcb2]">@furryfediverse@cyberfurz.social</a>.
