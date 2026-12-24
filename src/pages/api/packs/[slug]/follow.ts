@@ -6,6 +6,7 @@ import { followNextBatch, FOLLOW_BATCH_SIZE } from "@/lib/social/follow-all";
 import { fetchFollowingHandles } from "@/lib/social/following";
 import { buildHandle, canonicalHandle, parseHandle } from "@/lib/social/handles";
 import { requireUser, isAdmin } from "@/lib/api-helpers";
+import { isLivePack } from "@/lib/packs/revisions";
 import { createMegalodonClient, type PlatformKey } from "@/lib/social/providers";
 
 /** Minimum time (ms) between follow-batch actions per user. */
@@ -207,7 +208,7 @@ export const POST: APIRoute = async ({ url, locals }) => {
  *
  * Download the pack's full account list as a Mastodon-takeout-style CSV,
  * so users can import it on their own server instead of following here.
- * Public for approved packs (the share page links it).
+ * Public for live packs (the share page links it).
  */
 export const GET: APIRoute = async ({ url, locals }) => {
     try {
@@ -237,9 +238,9 @@ export const GET: APIRoute = async ({ url, locals }) => {
             );
         }
 
-        // Only approved packs are downloadable publicly; drafts/pending/
-        // rejected are visible to owner and admins only.
-        if (pack.status !== "approved") {
+        // Only live packs are downloadable publicly; drafts/pending/rejected/
+        // unpublished are visible to owner and admins only.
+        if (!isLivePack(pack)) {
             const viewer = locals?.user ?? null;
             const isOwner = viewer ? viewer.id === pack.createdById : false;
             if (!isOwner && !(viewer && isAdmin(viewer))) {

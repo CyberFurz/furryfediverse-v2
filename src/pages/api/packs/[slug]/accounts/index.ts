@@ -11,7 +11,7 @@ import {
 } from "../../../../../lib/social/remote-accounts";
 import { getOptedOutHandles, isOptedOut, packAccountHandle } from "../../../../../lib/packs/opt-out";
 import { getEditablePack, getOwnerView } from "../../../../../lib/packs/revisions";
-import { normalizeHandle, isValidHandle, toBridgedBlueskyHandle, MAX_HANDLE_LENGTH } from "../../../../../lib/social/handles";
+import { canonicalHandle, normalizeHandle, isValidHandle, parseHandle, toBridgedBlueskyHandle, MAX_HANDLE_LENGTH } from "../../../../../lib/social/handles";
 
 export const GET: APIRoute = async ({ url, locals }) => {
     const { user, error: authError } = requireUser(locals);
@@ -55,26 +55,44 @@ export const GET: APIRoute = async ({ url, locals }) => {
         // Search LinkedProfiles
         const where: Record<string, unknown> = {};
         if (q) {
+            // "@name" finds "name", and a full "@name@domain" finds the site
+            // member behind it (acct is stored without the domain).
+            const term = normalizeHandle(q);
+            const full = parseHandle(term);
             where.OR = [
-                { username: { contains: q, mode: "insensitive" } },
+                { username: { contains: term, mode: "insensitive" } },
                 { displayName: { contains: q, mode: "insensitive" } },
-                { acct: { contains: q, mode: "insensitive" } },
+                { acct: { contains: term, mode: "insensitive" } },
+                ...(full
+                    ? [{
+                        acct: { equals: full.username, mode: "insensitive" },
+                        instanceDomain: { equals: full.domain, mode: "insensitive" },
+                    }]
+                    : []),
             ];
         }
 
-        const [profiles, totalCount, handleAccounts] = await Promise.all([
+        const [profiles, totalCount, packRows] = await Promise.all([
             prisma.linkedProfile.findMany({
                 where,
                 skip,
                 take: limit,
-                orderBy: { followersCount: "desc" },
+                orderBy: [{ followersCount: "desc" }, { id: "asc" }],
             }),
             prisma.linkedProfile.count({ where }),
-            // Always fetch handle-based accounts in this pack
+            // Always fetch everyone in this pack, for the list on the page
             prisma.starterPackAccount.findMany({
-                where: { starterPackId: view.id, linkedProfileId: null, handle: { not: null } },
-                select: { id: true, handle: true, displayName: true, avatarUrl: true },
-                orderBy: { createdAt: "asc" },
+                where: { starterPackId: view.id },
+                select: {
+                    id: true,
+                    handle: true,
+                    displayName: true,
+                    avatarUrl: true,
+                    profileUrl: true,
+                    linkedProfileId: true,
+                    linkedProfile: { select: { acct: true, instanceDomain: true, displayName: true, avatarUrl: true } },
+                },
+                orderBy: [{ createdAt: "asc" }, { id: "asc" }],
             }),
         ]);
 
@@ -94,17 +112,22 @@ export const GET: APIRoute = async ({ url, locals }) => {
             else remoteAccounts.push(...(await searchRemoteAccounts(q, user.id)));
         }
 
-        const handleSet = new Set(handleAccounts.map((h) => h.handle));
+        const packAccounts = packRows.map((row) => ({
+            id: row.id,
+            linkedProfileId: row.linkedProfileId,
+            handle: packAccountHandle(row) ?? row.handle ?? "",
+            displayName: (row.linkedProfile ?? row).displayName,
+            avatarUrl: (row.linkedProfile ?? row).avatarUrl,
+            profileUrl: row.profileUrl,
+        })).filter((a) => a.handle);
+
+        const handleSet = new Set(packAccounts.map((a) => a.handle));
         for (const ra of remoteAccounts) {
-            ra.inStarterPack = handleSet.has(ra.handle);
+            ra.inStarterPack = handleSet.has(canonicalHandle(normalizeHandle(ra.handle)));
         }
 
         // Annotate profiles with inStarterPack
-        const existingAccountIds = await prisma.starterPackAccount.findMany({
-            where: { starterPackId: view.id, linkedProfileId: { not: null } },
-            select: { linkedProfileId: true },
-        });
-        const existingSet = new Set(existingAccountIds.map((a) => a.linkedProfileId));
+        const existingSet = new Set(packRows.map((a) => a.linkedProfileId));
 
         // Hide accounts that opted out of starter packs.
         const optedOut = await getOptedOutHandles([
@@ -134,13 +157,13 @@ export const GET: APIRoute = async ({ url, locals }) => {
             profileUrl: p.profileUrl,
             followersCount: p.followersCount,
             isActive: p.isActive,
-            inStarterPack: existingSet.has(p.id),
+            inStarterPack: existingSet.has(p.id) || handleSet.has(packAccountHandle({ linkedProfile: p }) ?? ""),
         }));
 
         return new Response(
             JSON.stringify({
                 accounts: results,
-                handleAccounts,
+                packAccounts,
                 remoteAccounts,
                 totalCount,
                 page,
@@ -215,7 +238,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
         }
 
         // Normalize and validate a handle-based account. Accepts
-        // "@user@domain" or "user@domain"; stored without the leading @.
+        // "@user@domain" or "user@domain"; stored lowercase without the leading @.
         let normalizedHandle: string | null = null;
         if (handle !== undefined && handle !== null) {
             if (typeof handle !== "string") {
@@ -224,7 +247,7 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
                     { status: 400, headers: { "Content-Type": "application/json" } }
                 );
             }
-            normalizedHandle = normalizeHandle(handle);
+            normalizedHandle = canonicalHandle(normalizeHandle(handle));
             if (!isValidHandle(normalizedHandle)) {
                 return new Response(
                     JSON.stringify({ error: "Handle must be in the form user@domain" }),
@@ -239,131 +262,132 @@ export const POST: APIRoute = async ({ request, url, locals }) => {
             }
         }
 
+        // One person can be in the pack as a linked profile, as a handle (CSV
+        // import, remote search), or both. Any of those counts as "in the
+        // pack", so toggling removes them completely instead of adding a copy.
+        const person = normalizedHandle ?? packAccountHandle({
+            linkedProfile: await prisma.linkedProfile.findUnique({
+                where: { id: linkedProfileId },
+                select: { acct: true, instanceDomain: true },
+            }),
+        });
+        const rows = await prisma.starterPackAccount.findMany({
+            where: { starterPackId: target.id },
+            select: {
+                id: true,
+                handle: true,
+                linkedProfileId: true,
+                linkedProfile: { select: { acct: true, instanceDomain: true } },
+            },
+        });
+        const existingIds = rows
+            .filter((row) =>
+                (!normalizedHandle && row.linkedProfileId === linkedProfileId) ||
+                (person !== null && packAccountHandle(row) === person))
+            .map((row) => row.id);
+
         let inStarterPack: boolean;
+        let change = 1;
 
-        if (normalizedHandle) {
-            // Toggle a handle-based account: create it when it's not in
-            // the pack yet, remove it when it is. This is what lets users
-            // add accounts that have no LinkedProfile on this site (e.g.
-            // remote accounts found via @user@domain lookup).
-            const existing = await prisma.starterPackAccount.findFirst({
-                where: { starterPackId: target.id, handle: normalizedHandle },
-            });
-            if (existing) {
-                await prisma.starterPackAccount.delete({ where: { id: existing.id } });
-                inStarterPack = false;
-            } else {
-                if (await isOptedOut(normalizedHandle)) {
-                    return new Response(
-                        JSON.stringify({ error: "This account has opted out of starter packs" }),
-                        { status: 403, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                // Check max accounts limit
-                const accountCount = await prisma.starterPackAccount.count({
-                    where: { starterPackId: target.id },
-                });
-
-                if (accountCount >= 150) {
-                    return new Response(
-                        JSON.stringify({ error: "Maximum of 150 accounts per pack" }),
-                        { status: 400, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                await prisma.starterPackAccount.create({
-                    data: {
-                        starterPackId: target.id,
-                        handle: normalizedHandle,
-                        createdById: user.id,
-                        // Optional display metadata captured from the remote
-                        // search/lookup result at add time, so the published
-                        // pack page can render name/avatar instead of a bare
-                        // handle. Display-only; the handle is the resolution key.
-                        displayName: typeof displayName === "string" ? displayName.trim().slice(0, 200) || null : null,
-                        avatarUrl: typeof avatarUrl === "string" ? avatarUrl.trim().slice(0, 500) || null : null,
-                        profileUrl: typeof profileUrl === "string" ? profileUrl.trim().slice(0, 500) || null : null,
-                    },
-                });
-                inStarterPack = true;
+        if (existingIds.length > 0) {
+            const removed = await prisma.starterPackAccount.deleteMany({ where: { id: { in: existingIds } } });
+            inStarterPack = false;
+            change = -removed.count;
+        } else if (normalizedHandle) {
+            // Handle-based accounts let users add people who have no
+            // LinkedProfile on this site (e.g. found via @user@domain lookup).
+            if (await isOptedOut(normalizedHandle)) {
+                return new Response(
+                    JSON.stringify({ error: "This account has opted out of starter packs" }),
+                    { status: 403, headers: { "Content-Type": "application/json" } }
+                );
             }
-        } else {
-            // Check if account is already in the pack
-            const existing = await prisma.starterPackAccount.findUnique({
-                where: {
-                    starterPackId_linkedProfileId: {
-                        starterPackId: target.id,
-                        linkedProfileId,
-                    },
+
+            // Check max accounts limit
+            const accountCount = await prisma.starterPackAccount.count({
+                where: { starterPackId: target.id },
+            });
+
+            if (accountCount >= 150) {
+                return new Response(
+                    JSON.stringify({ error: "Maximum of 150 accounts per pack" }),
+                    { status: 400, headers: { "Content-Type": "application/json" } }
+                );
+            }
+
+            await prisma.starterPackAccount.create({
+                data: {
+                    starterPackId: target.id,
+                    handle: normalizedHandle,
+                    createdById: user.id,
+                    // Optional display metadata captured from the remote
+                    // search/lookup result at add time, so the published
+                    // pack page can render name/avatar instead of a bare
+                    // handle. Display-only; the handle is the resolution key.
+                    displayName: typeof displayName === "string" ? displayName.trim().slice(0, 200) || null : null,
+                    avatarUrl: typeof avatarUrl === "string" ? avatarUrl.trim().slice(0, 500) || null : null,
+                    profileUrl: typeof profileUrl === "string" ? profileUrl.trim().slice(0, 500) || null : null,
                 },
             });
+            inStarterPack = true;
+        } else {
+            // Check max accounts limit
+            const accountCount = await prisma.starterPackAccount.count({
+                where: { starterPackId: target.id },
+            });
 
-            if (existing) {
-                // Remove from pack
-                await prisma.starterPackAccount.delete({
-                    where: { id: existing.id },
-                });
-                inStarterPack = false;
-            } else {
-                // Check max accounts limit
-                const accountCount = await prisma.starterPackAccount.count({
-                    where: { starterPackId: target.id },
-                });
-
-                if (accountCount >= 150) {
-                    return new Response(
-                        JSON.stringify({ error: "Maximum of 150 accounts per pack" }),
-                        { status: 400, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                // Check account is discoverable
-                const profile = await prisma.linkedProfile.findUnique({
-                    where: { id: linkedProfileId },
-                    select: { isActive: true, acct: true, instanceDomain: true },
-                });
-
-                if (!profile) {
-                    return new Response(
-                        JSON.stringify({ error: "Linked profile not found" }),
-                        { status: 404, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                if (await isOptedOut(packAccountHandle({ linkedProfile: profile }))) {
-                    return new Response(
-                        JSON.stringify({ error: "This account has opted out of starter packs" }),
-                        { status: 403, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                if (!profile.isActive) {
-                    return new Response(
-                        JSON.stringify({ error: "Account is not discoverable" }),
-                        { status: 400, headers: { "Content-Type": "application/json" } }
-                    );
-                }
-
-                // Add to pack
-                await prisma.starterPackAccount.create({
-                    data: {
-                        starterPackId: target.id,
-                        linkedProfileId,
-                        createdById: user.id,
-                    },
-                });
-                inStarterPack = true;
+            if (accountCount >= 150) {
+                return new Response(
+                    JSON.stringify({ error: "Maximum of 150 accounts per pack" }),
+                    { status: 400, headers: { "Content-Type": "application/json" } }
+                );
             }
+
+            // Check account is discoverable
+            const profile = await prisma.linkedProfile.findUnique({
+                where: { id: linkedProfileId },
+                select: { isActive: true, acct: true, instanceDomain: true },
+            });
+
+            if (!profile) {
+                return new Response(
+                    JSON.stringify({ error: "Linked profile not found" }),
+                    { status: 404, headers: { "Content-Type": "application/json" } }
+                );
+            }
+
+            if (await isOptedOut(packAccountHandle({ linkedProfile: profile }))) {
+                return new Response(
+                    JSON.stringify({ error: "This account has opted out of starter packs" }),
+                    { status: 403, headers: { "Content-Type": "application/json" } }
+                );
+            }
+
+            if (!profile.isActive) {
+                return new Response(
+                    JSON.stringify({ error: "Account is not discoverable" }),
+                    { status: 400, headers: { "Content-Type": "application/json" } }
+                );
+            }
+
+            // Add to pack
+            await prisma.starterPackAccount.create({
+                data: {
+                    starterPackId: target.id,
+                    linkedProfileId,
+                    createdById: user.id,
+                },
+            });
+            inStarterPack = true;
         }
 
-        // Update numAccounts atomically (+/- 1) instead of count-then-write,
+        // Update numAccounts atomically instead of count-then-write,
         // so concurrent toggles can't clobber the counter with a stale value.
         // Live packs are never edited in place: `target` is their revision.
         const updatedPack = await prisma.starterPack.update({
             where: { id: target.id },
             data: {
-                numAccounts: { increment: inStarterPack ? 1 : -1 },
+                numAccounts: { increment: change },
                 // Account changes affect the generated cover image.
                 ...(target.splashImageCustom ? {} : { splashImageNeedsUpdate: true }),
             },

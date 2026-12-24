@@ -49,18 +49,15 @@ export default function CreatePack() {
                     body: formData,
                 });
 
-                if (!importRes.ok) {
-                    const data = await importRes.json().catch(() => ({}));
-                    // Non-fatal: pack was created, just warn
-                    setError(`Pack created but CSV import had issues: ${data.error || "Unknown error"}`);
-                    setTimeout(() => setError(null), 5000);
-                } else {
-                    const importData = await importRes.json();
-                    if (importData.skipped > 0) {
-                        setError(`Imported ${importData.imported} accounts, skipped ${importData.skipped} (not found in database). You can add more manually.`);
-                        setTimeout(() => setError(null), 6000);
-                    }
-                }
+                // Non-fatal: the pack exists either way. The next page shows the
+                // result, since this one is left right away.
+                const data = await importRes.json().catch(() => ({}));
+                const result = importRes.ok
+                    ? { imported: data.imported, overLimit: data.overLimit, optedOut: data.optedOut }
+                    : { error: data.error || "Unknown error" };
+                try {
+                    sessionStorage.setItem(`pack-import:${pack.slug}`, JSON.stringify(result));
+                } catch { /* storage unavailable */ }
             }
 
             window.location.href = `/packs/${pack.slug}/accounts`;
@@ -181,11 +178,7 @@ export default function CreatePack() {
 
                 {/* Error */}
                 {error && (
-                    <div className={`p-3 rounded-lg text-sm ${
-                        error.includes("Imported") || error.includes("Pack created")
-                            ? "bg-blue-500/10 border border-blue-500/30 text-blue-300"
-                            : "bg-red-500/10 border border-red-500/30 text-red-400"
-                    }`}>
+                    <div className="p-3 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-400">
                         {error}
                     </div>
                 )}
